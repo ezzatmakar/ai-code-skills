@@ -3,6 +3,56 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses semantic versioning.
 
+## [2.8.0]
+
+### Added
+- **`next-js-clean-code` skill** — audits a Next.js App Router codebase, one path, or one feature for
+  clean-code **architecture** rather than a diff: who owns each piece of client state, whether server data
+  stays in the query cache, whether components split into a data-owning container and dumb leaves, feature
+  folders and barrels, hydration of persisted stores, i18n, and choice-group accessibility. Writes one
+  **`CLEAN_CODE_AUDIT.md`** with findings by family (`STATE`, `DATA`, `COMP`, `ARCH`, `I18N`, `A11Y`, `TEST`,
+  `HYG`), a rule slug per finding, `path:line` evidence, severity, confidence and a fix, a scorecard,
+  per-feature conformance against a target folder layout, and an **ordered refactor roadmap** of small PRs
+  with browser-checkable acceptance criteria. Read-only on source.
+- **Project rules win.** The skill reads `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md` and the lint config
+  first, records every override in a *Project Rules Applied* table, and never reports a project's own
+  convention (locale in query keys, camelCase hook files, a route-handler data path) as a defect.
+  Configurator-only rules (payload-shaped stores, dependent choices, never-merged configured line items)
+  apply only to multi-step builders and wizards.
+- **References**: `STATE.md` (single source of truth, server data in the query cache, one middleware order,
+  `partialize`/`version`/`migrate` — including zustand 5's "migrate only runs when versions differ", slice
+  selectors, reset after commit, hydration gating and `skipHydration`), `DATA.md` (query hook per resource,
+  key factories, the client data path and `server-only`, `enabled`/`skipToken`, debounce +
+  `keepPreviousData`, locale in keys, error paths that must reach the UI, server-computed totals),
+  `COMPONENTS.md`, `ARCHITECTURE.md`, and `REFACTOR_PLAYBOOK.md` (an 11-step incremental order with a worked
+  booking-wizard example).
+- **Refactor plans.** "Plan the refactor of X" narrows the audit to that feature and makes the roadmap the
+  main section: 6 to 10 PRs of about five files, each with its dependencies, a browser-checkable "done when",
+  and only files that exist or an earlier PR creates. A characterization-test step comes first when the
+  feature has no tests.
+- **Unnamed defects still count.** A confirmed bug that no rule names is filed under the closest family as
+  `<family>/other`; only unconfirmed leads go to *Out of Scope and Limits*.
+- **`scripts/scan-patterns.py`** — dependency-free candidate finder. Masks comments, skips tests and
+  generated folders, resolves the tsconfig path alias, and orders 26 checks by how often they hide real bugs:
+  `migrate` without `version`, client-reachable files importing server modules (type-only imports
+  ignored), effects and query definitions that copy data into state, persisted stores that rehydrate
+  before React does, whole-store
+  selection, barrel bypasses and missing barrels, inline query keys, render `===` chains, multi-component and
+  long files, mock data in production UI, console calls, lint suppressions and unsafe casts. Every result is
+  a lead, never a finding. 26 fixture expectations plus a clean feature that must produce zero candidates run
+  in `npm test`.
+- **`scripts/validate-report.py`** (title and nine sections in order, no `{{…}}` tokens, one health verdict,
+  summary counts that match the findings, required finding fields, rule slugs, `path:line` locations, no
+  duplicate IDs, scorecard counts that match and no `Pass` over a High finding, and every cited `path:line`
+  exists under the project root; JSX in backticks is allowed)
+  and **`scripts/detect-stack.sh`** (versions that change rule behaviour, path aliases, features with and
+  without barrels, `server-only` usage, and the project rule files to read first). Both self-test in
+  `npm test`.
+
+### Changed
+- `nextjs-pr-review` description now routes whole-codebase clean-code audits and refactor plans to
+  `next-js-clean-code` (2.0.0 → 2.0.1).
+
 ## [2.7.0]
 
 ### Added
