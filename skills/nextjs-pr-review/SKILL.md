@@ -1,11 +1,11 @@
 ---
 name: nextjs-pr-review
-description: Reviews pull requests, merge requests, branch changes, and code diffs for Next.js and React applications (App Router and Pages Router, Next.js 13–16). Use when asked to review a PR or changed code for security, performance, and clean-code quality, then create one detailed Markdown report containing evidence, impact, rationale, recommendations, validation results, references, and a merge verdict. Supports Quick, Standard, and Deep review modes and can optionally post findings as inline PR comments. Do not use for feature implementation unless the user separately asks for fixes.
+description: Reviews pull requests, merge requests, branch changes, and code diffs for Next.js and React applications (App Router and Pages Router, Next.js 13–16). Use when asked to review a PR or changed code for security, performance, and clean-code quality, then create one detailed Markdown report containing evidence, impact, rationale, recommendations, validation results, references, and a merge verdict. Supports Quick, Standard, and Deep review modes and can optionally post findings as inline PR comments. Do not use for feature implementation unless the user separately asks for fixes, or for a whole-codebase clean-code audit or refactor plan (use next-js-clean-code).
 license: MIT
 compatibility: Requires git. GitHub CLI is optional for PR metadata and inline comments. Designed for Codex and Claude Code using the Agent Skills open standard.
 metadata:
   author: Ezzat Malak
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Next.js PR Review
