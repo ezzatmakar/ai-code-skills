@@ -1,0 +1,630 @@
+{
+  "version": 1,
+  "system": {
+    "name": "Demo Shop",
+    "summary": "A small two-repo shop: a Next.js storefront (web) in front of a Laravel API (api) that stores orders in MySQL, takes payments through Stripe and sends confirmation mail from a queued job.",
+    "repos": [
+      { "id": "web", "path": "web", "stack": "nextjs" },
+      { "id": "api", "path": "api", "stack": "laravel" }
+    ]
+  },
+  "entities": [
+    { "id": "shopper", "label": "Shopper", "sub": "signed-in customer", "kind": "actor", "evidence": ["web:app/checkout/page.tsx:26"] },
+    { "id": "web", "label": "Web app", "sub": "Next.js storefront", "kind": "client", "repo": "web", "evidence": ["app/page.tsx:5", "app/checkout/page.tsx:7"] },
+    { "id": "edge-mw", "label": "Next server", "sub": "middleware.ts · /api/cart", "kind": "gateway", "repo": "web", "evidence": ["middleware.ts:4", "app/api/cart/route.ts:6"] },
+    { "id": "auth-svc", "label": "Auth", "sub": "AuthController", "kind": "service", "repo": "api", "evidence": ["app/Http/Controllers/AuthController.php:10"] },
+    { "id": "catalog-svc", "label": "Catalog", "sub": "ProductController", "kind": "service", "repo": "api", "evidence": ["app/Http/Controllers/ProductController.php:9"] },
+    { "id": "checkout-svc", "label": "Checkout", "sub": "OrderController", "kind": "service", "repo": "api", "evidence": ["app/Http/Controllers/OrderController.php:12"] },
+    { "id": "webhook-svc", "label": "Payments webhook", "sub": "StripeWebhookController", "kind": "service", "repo": "api", "evidence": ["app/Http/Controllers/StripeWebhookController.php:12"] },
+    { "id": "mysql", "label": "MySQL", "sub": "orders · products", "kind": "database", "repo": "api", "evidence": ["database/migrations/2024_01_01_000000_create_orders_table.php:11", "database/migrations/2024_01_01_000001_create_products_table.php:17"] },
+    { "id": "jobs", "label": "Job queue", "sub": "SendOrderConfirmation", "kind": "queue", "repo": "api", "evidence": ["app/Jobs/SendOrderConfirmation.php:14"] },
+    { "id": "redis", "label": "Redis", "sub": "queue driver (inferred)", "kind": "cache", "repo": "api", "inferred": true },
+    { "id": "stripe", "label": "Stripe", "sub": "PaymentIntents · webhooks", "kind": "external", "repo": "api", "evidence": ["app/Http/Controllers/OrderController.php:32", "app/Http/Controllers/StripeWebhookController.php:14"] },
+    { "id": "mailer", "label": "Mailer", "sub": "Laravel Mail driver", "kind": "external", "repo": "api", "evidence": ["app/Jobs/SendOrderConfirmation.php:25"] }
+  ],
+  "links": [
+    { "id": "l-shopper-web", "from": "shopper", "to": "web", "label": "browse · Pay now", "kind": "request", "evidence": ["web:app/checkout/page.tsx:26"] },
+    { "id": "l-web-mw", "from": "web", "to": "edge-mw", "label": "session cookie check", "kind": "request", "evidence": ["web:middleware.ts:5", "web:middleware.ts:13"] },
+    { "id": "l-web-auth", "from": "web", "to": "auth-svc", "label": "POST /auth/login", "kind": "request", "evidence": ["web:lib/api.ts:21", "api:routes/api.php:9"] },
+    { "id": "l-auth-db", "from": "auth-svc", "to": "mysql", "label": "SELECT users", "kind": "lookup", "evidence": ["api:app/Http/Controllers/AuthController.php:17"] },
+    { "id": "l-auth-web", "from": "auth-svc", "to": "web", "label": "{ token }", "kind": "response", "evidence": ["api:app/Http/Controllers/AuthController.php:23"] },
+    { "id": "l-web-catalog", "from": "web", "to": "catalog-svc", "label": "GET /products", "kind": "request", "evidence": ["web:lib/api.ts:25", "api:routes/api.php:11"] },
+    { "id": "l-catalog-db", "from": "catalog-svc", "to": "mysql", "label": "SELECT products", "kind": "lookup", "evidence": ["api:app/Http/Controllers/ProductController.php:11"] },
+    { "id": "l-catalog-web", "from": "catalog-svc", "to": "web", "label": "products JSON", "kind": "response", "evidence": ["api:app/Http/Controllers/ProductController.php:17"] },
+    { "id": "l-mw-checkout", "from": "edge-mw", "to": "checkout-svc", "label": "POST /orders", "kind": "request", "evidence": ["web:app/api/cart/route.ts:12", "web:lib/api.ts:29-33", "api:routes/api.php:14"] },
+    { "id": "l-checkout-db", "from": "checkout-svc", "to": "mysql", "label": "INSERT order · UPDATE stock", "kind": "write", "evidence": ["api:app/Http/Controllers/OrderController.php:21", "api:app/Http/Controllers/OrderController.php:28"] },
+    { "id": "l-checkout-stripe", "from": "checkout-svc", "to": "stripe", "label": "create PaymentIntent", "kind": "request", "evidence": ["api:app/Http/Controllers/OrderController.php:32-36"] },
+    { "id": "l-checkout-web", "from": "checkout-svc", "to": "web", "label": "201 { client_secret }", "kind": "response", "evidence": ["api:app/Http/Controllers/OrderController.php:38"] },
+    { "id": "l-stripe-webhook", "from": "stripe", "to": "webhook-svc", "label": "POST /webhooks/stripe", "kind": "event", "evidence": ["api:routes/api.php:18", "api:app/Http/Controllers/StripeWebhookController.php:14-18"] },
+    { "id": "l-webhook-db", "from": "webhook-svc", "to": "mysql", "label": "UPDATE orders.status", "kind": "write", "evidence": ["api:app/Http/Controllers/StripeWebhookController.php:24", "api:app/Http/Controllers/StripeWebhookController.php:29-30"] },
+    { "id": "l-webhook-jobs", "from": "webhook-svc", "to": "jobs", "label": "dispatch SendOrderConfirmation", "kind": "async", "evidence": ["api:app/Http/Controllers/StripeWebhookController.php:25"] },
+    { "id": "l-jobs-mailer", "from": "jobs", "to": "mailer", "label": "send OrderConfirmed", "kind": "async", "evidence": ["api:app/Jobs/SendOrderConfirmation.php:25"] },
+    { "id": "l-jobs-redis", "from": "jobs", "to": "redis", "label": "queued payload", "kind": "write", "dashed": true, "inferred": true }
+  ],
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Foundations",
+      "color": "sand",
+      "features": [
+        {
+          "id": "login",
+          "title": "Sign in",
+          "subtitle": "Email and password in, a bearer token out.",
+          "level": "Foundations",
+          "minutes": 3,
+          "goals": [
+            "How a shopper gets a session token",
+            "Where the credentials are checked",
+            "Which pages require a session"
+          ],
+          "hud": [
+            { "key": "trips", "label": "Round trips" },
+            { "key": "queries", "label": "DB queries" }
+          ],
+          "flows": [
+            {
+              "id": "happy",
+              "title": "Sign in",
+              "steps": [
+                {
+                  "n": 1,
+                  "badge": "SETUP",
+                  "title": "A shopper opens the store",
+                  "body": "The shopper uses the **Next.js storefront**. It has no session yet, so every protected page will bounce it back to the home page.",
+                  "show": ["shopper", "web"],
+                  "hud": { "trips": 0, "queries": 0 }
+                },
+                {
+                  "n": 2,
+                  "badge": "FLOW",
+                  "title": "The web app posts the credentials",
+                  "body": "`login()` in `lib/api.ts` sends the email and password to `POST /auth/login` on the Laravel API.",
+                  "show": ["auth-svc"],
+                  "active": ["l-web-auth"],
+                  "packets": [{ "link": "l-web-auth", "type": "request", "label": "POST /auth/login" }],
+                  "hud": { "trips": 1 },
+                  "rules": [
+                    { "text": "Email and password are validated on the server", "evidence": "api:app/Http/Controllers/AuthController.php:12-15" }
+                  ],
+                  "covers": [1]
+                },
+                {
+                  "n": 3,
+                  "badge": "FLOW",
+                  "title": "Laravel checks the password",
+                  "body": "`Auth::attempt()` looks the user up by email and compares the password hash. A mismatch returns **401**.",
+                  "show": ["mysql"],
+                  "active": ["l-auth-db"],
+                  "packets": [{ "link": "l-auth-db", "type": "lookup", "label": "SELECT users" }],
+                  "hud": { "queries": 1 },
+                  "rules": [
+                    { "text": "Wrong credentials return 401, never a token", "evidence": "api:app/Http/Controllers/AuthController.php:17-18" }
+                  ],
+                  "covers": [1]
+                },
+                {
+                  "n": 4,
+                  "badge": "FLOW",
+                  "title": "A Sanctum token comes back",
+                  "body": "The API creates a personal access token and returns it. The middleware later expects it in a `session` cookie; the code that sets that cookie is not in this repo.",
+                  "active": ["l-auth-web"],
+                  "packets": [{ "link": "l-auth-web", "type": "response", "label": "{ token }" }],
+                  "changes": [{ "op": "+", "text": "personal access token row for the user" }],
+                  "rules": [
+                    { "text": "Tokens are Sanctum personal access tokens", "evidence": "api:app/Http/Controllers/AuthController.php:21" }
+                  ],
+                  "keyIdea": "The token is the session: every later API call sends it as a bearer token.",
+                  "covers": [0]
+                },
+                {
+                  "n": 5,
+                  "badge": "FLOW",
+                  "title": "Middleware guards checkout",
+                  "body": "`middleware.ts` runs before `/checkout` and `/api/cart`. Without a `session` cookie it redirects to the home page.",
+                  "show": ["edge-mw"],
+                  "active": ["l-web-mw"],
+                  "packets": [{ "link": "l-web-mw", "type": "request", "label": "GET /checkout" }],
+                  "hud": { "trips": 1 },
+                  "rules": [
+                    { "text": "No session cookie means a redirect to /?login=1", "evidence": "web:middleware.ts:6-7" },
+                    { "text": "Only /checkout and /api/cart are guarded", "evidence": "web:middleware.ts:13" }
+                  ],
+                  "labels": [{ "at": "edge-mw", "text": "cookie: session", "variant": "success" }],
+                  "covers": [2]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Catalog",
+      "color": "green",
+      "features": [
+        {
+          "id": "browse",
+          "title": "Browse products",
+          "subtitle": "The home page grid, rendered on the server.",
+          "level": "Core",
+          "minutes": 4,
+          "goals": [
+            "How the product grid is loaded",
+            "Why the product list slows down as the catalog grows"
+          ],
+          "hud": [
+            { "key": "queries", "label": "DB queries" },
+            { "key": "rows", "label": "Products" }
+          ],
+          "flows": [
+            {
+              "id": "list",
+              "title": "Load the grid",
+              "steps": [
+                {
+                  "n": 1,
+                  "badge": "SETUP",
+                  "title": "The home page renders on the server",
+                  "body": "`app/page.tsx` is an async server component. It calls `listProducts()` before any HTML is sent.",
+                  "show": ["shopper", "web"],
+                  "hud": { "queries": 0, "rows": 0 },
+                  "evidence": ["web:app/page.tsx:6"]
+                },
+                {
+                  "n": 2,
+                  "badge": "FLOW",
+                  "title": "GET /products",
+                  "body": "The storefront asks the Catalog controller for the product list. The route is public: no token is needed.",
+                  "show": ["catalog-svc"],
+                  "active": ["l-web-catalog"],
+                  "packets": [{ "link": "l-web-catalog", "type": "request", "label": "GET /products" }],
+                  "rules": [{ "text": "The product list is public", "evidence": "api:routes/api.php:11" }],
+                  "covers": [0]
+                },
+                {
+                  "n": 3,
+                  "badge": "FLOW",
+                  "title": "One query loads the products",
+                  "body": "`Product::where('active', true)->get()` reads every active product in one query.",
+                  "show": ["mysql"],
+                  "active": ["l-catalog-db"],
+                  "packets": [{ "link": "l-catalog-db", "type": "lookup", "label": "SELECT products" }],
+                  "hud": { "queries": 1, "rows": "N" },
+                  "rules": [{ "text": "Only active products are listed", "evidence": "api:app/Http/Controllers/ProductController.php:11" }],
+                  "covers": [0]
+                },
+                {
+                  "n": 4,
+                  "badge": "FINDING",
+                  "title": "Then one query per product",
+                  "body": "The loop reads `$product->category->name` for each product. The relation is not eager-loaded, so every product costs **one more query**.",
+                  "active": ["l-catalog-db"],
+                  "packets": [{ "link": "l-catalog-db", "type": "failed", "label": "SELECT categories × N" }],
+                  "hud": { "queries": "1 + N" },
+                  "findings": ["F-05"],
+                  "labels": [{ "at": "mysql", "text": "N+1: one query per product", "icon": "✕" }],
+                  "keyIdea": "Lazy relations inside a loop turn one query into N + 1. Eager-load with `with('category')`.",
+                  "covers": [1]
+                },
+                {
+                  "n": 5,
+                  "badge": "FLOW",
+                  "title": "The grid comes back as JSON",
+                  "body": "The controller returns the products with a `category_name` field, and the page renders the grid.",
+                  "active": ["l-catalog-web"],
+                  "packets": [{ "link": "l-catalog-web", "type": "response", "label": "products JSON" }],
+                  "hud": { "rows": "N" },
+                  "covers": [0]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Cart & Checkout",
+      "color": "orange",
+      "features": [
+        {
+          "id": "checkout",
+          "title": "Place an order",
+          "subtitle": "From the cart in localStorage to a pending order and a PaymentIntent.",
+          "level": "Core",
+          "minutes": 8,
+          "goals": [
+            "How the order total is computed",
+            "Where stock is decremented",
+            "What happens when the payment fails"
+          ],
+          "hud": [
+            { "key": "trips", "label": "Round trips" },
+            { "key": "writes", "label": "DB writes" },
+            { "key": "status", "label": "Order status" }
+          ],
+          "requirements": [
+            { "key": "Auth", "value": "Sanctum bearer token" },
+            { "key": "Payment", "value": "Stripe PaymentIntent" },
+            { "key": "Total", "value": "must be computed on the server", "highlight": true }
+          ],
+          "flows": [
+            {
+              "id": "happy",
+              "title": "Happy path",
+              "steps": [
+                {
+                  "n": 1,
+                  "badge": "SETUP",
+                  "title": "The cart lives in the browser",
+                  "body": "The cart is an array in `localStorage`, **prices included**. The cart page sums it for display.",
+                  "show": ["shopper", "web", "edge-mw"],
+                  "hud": { "trips": 0, "writes": 0, "status": "—" },
+                  "rules": [{ "text": "The cart page shows a subtotal from the stored prices", "evidence": "web:app/cart/page.tsx:15" }]
+                },
+                {
+                  "n": 2,
+                  "badge": "FLOW",
+                  "title": "Pay now posts the cart",
+                  "body": "The checkout page posts the cart lines to the Next route handler `POST /api/cart`. Middleware checks the session cookie first.",
+                  "active": ["l-shopper-web", "l-web-mw"],
+                  "packets": [{ "link": "l-web-mw", "type": "request", "label": "POST /api/cart" }],
+                  "hud": { "trips": 1 },
+                  "rules": [{ "text": "The browser sends the cart lines with their prices", "evidence": "web:app/checkout/page.tsx:12-13" }]
+                },
+                {
+                  "n": 3,
+                  "badge": "FLOW",
+                  "title": "The route handler totals and forwards",
+                  "body": "`app/api/cart/route.ts` sums `price × qty` from the lines it was sent and calls `POST /orders` with that **total**.",
+                  "show": ["checkout-svc"],
+                  "active": ["l-mw-checkout"],
+                  "packets": [{ "link": "l-mw-checkout", "type": "request", "label": "POST /orders { items, total }" }],
+                  "changes": [{ "op": "+", "text": "total computed in the Next route handler" }],
+                  "rules": [
+                    { "text": "The total is the sum of browser prices × qty", "evidence": "web:app/api/cart/route.ts:10" },
+                    { "text": "POST /orders requires a Sanctum token", "evidence": "api:routes/api.php:13-14" }
+                  ],
+                  "findings": ["F-01"],
+                  "covers": [0]
+                },
+                {
+                  "n": 4,
+                  "badge": "FLOW",
+                  "title": "The order is stored, then stock drops",
+                  "body": "The controller inserts the order as **pending** and decrements stock line by line.",
+                  "show": ["mysql"],
+                  "active": ["l-checkout-db"],
+                  "packets": [
+                    { "link": "l-checkout-db", "type": "write", "label": "INSERT order" },
+                    { "link": "l-checkout-db", "type": "write", "label": "UPDATE stock" }
+                  ],
+                  "hud": { "writes": "1 + lines", "status": "pending" },
+                  "changes": [
+                    { "op": "+", "text": "orders row, status pending" },
+                    { "op": "~", "text": "products.stock decremented per line" }
+                  ],
+                  "rules": [
+                    { "text": "A new order starts as pending", "evidence": "api:app/Http/Controllers/OrderController.php:23" },
+                    { "text": "Stock is decremented at order time, before payment", "evidence": "api:app/Http/Controllers/OrderController.php:27-29" }
+                  ],
+                  "covers": [1]
+                },
+                {
+                  "n": 5,
+                  "badge": "FLOW",
+                  "title": "Stripe creates a PaymentIntent",
+                  "body": "The controller asks Stripe for a PaymentIntent for the stored total, with the order id in its metadata.",
+                  "show": ["stripe"],
+                  "active": ["l-checkout-stripe"],
+                  "packets": [{ "link": "l-checkout-stripe", "type": "request", "label": "PaymentIntent" }],
+                  "hud": { "trips": 2 },
+                  "rules": [
+                    { "text": "The charged amount is the stored total in cents", "evidence": "api:app/Http/Controllers/OrderController.php:33" },
+                    { "text": "The order id travels in the PaymentIntent metadata", "evidence": "api:app/Http/Controllers/OrderController.php:35" }
+                  ]
+                },
+                {
+                  "n": 6,
+                  "badge": "FLOW",
+                  "title": "The browser gets the client secret",
+                  "body": "The API answers **201** with the order id and the PaymentIntent client secret. Stripe Elements confirms the card in the browser.",
+                  "active": ["l-checkout-web"],
+                  "packets": [{ "link": "l-checkout-web", "type": "response", "label": "201 { client_secret }" }],
+                  "hud": { "status": "pending" },
+                  "keyIdea": "The order exists as pending before the shopper pays. Only the webhook moves it on."
+                },
+                {
+                  "n": 7,
+                  "badge": "RECAP",
+                  "title": "Recap: placing an order",
+                  "body": "Three decisions shape this flow.",
+                  "show": [],
+                  "covers": [0, 1]
+                }
+              ],
+              "recap": [
+                { "question": "Pricing", "decision": "The Next route handler sums browser prices and the API stores that total", "because": "It was quick to build, but nothing on the server re-checks it (F-01)" },
+                { "question": "Stock", "decision": "Decremented when the order is created, before payment", "because": "It reserves the items while the shopper pays" },
+                { "question": "Payment", "decision": "A Stripe PaymentIntent confirmed in the browser", "because": "Card data never touches our servers" }
+              ]
+            },
+            {
+              "id": "payment-failed",
+              "title": "Payment fails",
+              "steps": [
+                {
+                  "n": 1,
+                  "badge": "SETUP",
+                  "title": "A pending order is waiting",
+                  "body": "The happy path left a **pending** order and a PaymentIntent. The card is then declined in the browser.",
+                  "show": ["shopper", "web", "checkout-svc", "mysql", "stripe"],
+                  "hud": { "trips": 2, "writes": "1 + lines", "status": "pending" }
+                },
+                {
+                  "n": 2,
+                  "badge": "EDGE",
+                  "title": "Stripe reports the failure",
+                  "body": "Stripe posts `payment_intent.payment_failed` to the webhook. The signature is verified before anything else runs.",
+                  "show": ["webhook-svc"],
+                  "active": ["l-stripe-webhook"],
+                  "packets": [{ "link": "l-stripe-webhook", "type": "event", "label": "payment_failed" }],
+                  "rules": [{ "text": "Webhook signatures are verified", "evidence": "api:app/Http/Controllers/StripeWebhookController.php:14-18" }],
+                  "covers": [2]
+                },
+                {
+                  "n": 3,
+                  "badge": "EDGE",
+                  "title": "The order is marked failed",
+                  "body": "The controller sets `status = failed` and saves. The shopper sees the failure in the checkout page and can try again.",
+                  "active": ["l-webhook-db"],
+                  "packets": [{ "link": "l-webhook-db", "type": "write", "label": "status = failed" }],
+                  "hud": { "status": "failed" },
+                  "changes": [{ "op": "~", "text": "orders.status pending → failed" }],
+                  "rules": [{ "text": "payment_failed moves the order to failed", "evidence": "api:app/Http/Controllers/StripeWebhookController.php:28-30" }],
+                  "covers": [2]
+                }
+              ]
+            },
+            {
+              "id": "audit",
+              "title": "Audit",
+              "steps": [
+                {
+                  "n": 1,
+                  "badge": "FINDING",
+                  "title": "The API trusts the client's total",
+                  "body": "`OrderController@store` validates `total` only as a number ≥ 0 and stores it as sent. A tampered request can pay **0.01** for any cart.",
+                  "show": ["shopper", "web", "edge-mw", "checkout-svc"],
+                  "active": ["l-mw-checkout"],
+                  "packets": [{ "link": "l-mw-checkout", "type": "failed", "label": "total: 0.01" }],
+                  "findings": ["F-01"],
+                  "labels": [{ "at": "checkout-svc", "text": "trusts client total", "icon": "✕" }],
+                  "rules": [{ "text": "total is only checked to be numeric and ≥ 0", "evidence": "api:app/Http/Controllers/OrderController.php:18" }],
+                  "keyIdea": "Anything the browser sends is a claim. Prices and totals must be recomputed from the database.",
+                  "covers": [0]
+                },
+                {
+                  "n": 2,
+                  "badge": "FINDING",
+                  "title": "Order and stock writes are not atomic",
+                  "body": "The order insert and the stock decrements run as separate statements with no transaction. A failure halfway leaves a pending order with only part of its stock taken.",
+                  "show": ["mysql"],
+                  "active": ["l-checkout-db"],
+                  "packets": [
+                    { "link": "l-checkout-db", "type": "write", "label": "INSERT order" },
+                    { "link": "l-checkout-db", "type": "failed", "label": "UPDATE stock" }
+                  ],
+                  "findings": ["F-04"],
+                  "labels": [{ "at": "mysql", "text": "no DB transaction", "icon": "✕" }],
+                  "covers": [1]
+                },
+                {
+                  "n": 3,
+                  "badge": "RECAP",
+                  "title": "Audit recap",
+                  "body": "Two fixes make checkout safe to ship.",
+                  "show": [],
+                  "findings": ["F-01", "F-04"]
+                }
+              ],
+              "recap": [
+                { "question": "F-01 · Client-sent total", "decision": "api:app/Http/Controllers/OrderController.php:24", "because": "Recompute the total from product prices on the server" },
+                { "question": "F-04 · No transaction", "decision": "api:app/Http/Controllers/OrderController.php:21", "because": "Wrap the insert and the decrements in DB::transaction()" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Integrations",
+      "color": "blue",
+      "features": [
+        {
+          "id": "stripe-webhook",
+          "title": "Stripe payment webhook",
+          "subtitle": "How a paid PaymentIntent becomes a paid order and an email.",
+          "level": "Integration",
+          "minutes": 5,
+          "goals": [
+            "How a payment marks the order paid",
+            "How the confirmation email is sent",
+            "What happens when Stripe retries a webhook"
+          ],
+          "hud": [
+            { "key": "writes", "label": "DB writes" },
+            { "key": "status", "label": "Order status" },
+            { "key": "emails", "label": "Emails sent" }
+          ],
+          "flows": [
+            {
+              "id": "happy",
+              "title": "Payment succeeded",
+              "steps": [
+                {
+                  "n": 1,
+                  "badge": "SETUP",
+                  "title": "A pending order and a paid intent",
+                  "body": "The shopper confirmed the card. Stripe now holds a **succeeded** PaymentIntent whose metadata names the order.",
+                  "show": ["stripe", "webhook-svc", "mysql"],
+                  "hud": { "writes": 0, "status": "pending", "emails": 0 }
+                },
+                {
+                  "n": 2,
+                  "badge": "FLOW",
+                  "title": "Stripe posts the event",
+                  "body": "`POST /webhooks/stripe` receives `payment_intent.succeeded`. The signature is checked, then the order is loaded from the metadata.",
+                  "active": ["l-stripe-webhook"],
+                  "packets": [{ "link": "l-stripe-webhook", "type": "event", "label": "payment_intent.succeeded" }],
+                  "rules": [
+                    { "text": "Webhook signatures are verified", "evidence": "api:app/Http/Controllers/StripeWebhookController.php:14-18" },
+                    { "text": "The order is found from the intent metadata", "evidence": "api:app/Http/Controllers/StripeWebhookController.php:21" }
+                  ],
+                  "covers": [0]
+                },
+                {
+                  "n": 3,
+                  "badge": "FLOW",
+                  "title": "The order is marked paid",
+                  "body": "The controller updates the order to **paid**.",
+                  "active": ["l-webhook-db"],
+                  "packets": [{ "link": "l-webhook-db", "type": "write", "label": "status = paid" }],
+                  "hud": { "writes": 1, "status": "paid" },
+                  "changes": [{ "op": "~", "text": "orders.status pending → paid" }],
+                  "rules": [{ "text": "payment_intent.succeeded moves the order to paid", "evidence": "api:app/Http/Controllers/StripeWebhookController.php:23-24" }],
+                  "covers": [0]
+                },
+                {
+                  "n": 4,
+                  "badge": "FLOW",
+                  "title": "A confirmation job is queued",
+                  "body": "`SendOrderConfirmation::dispatch()` puts a job on the queue. The queue driver is not in the repo; Redis is a guess.",
+                  "show": ["jobs", "redis"],
+                  "active": ["l-webhook-jobs", "l-jobs-redis"],
+                  "packets": [
+                    { "link": "l-webhook-jobs", "type": "event", "label": "SendOrderConfirmation" },
+                    { "link": "l-jobs-redis", "type": "write", "label": "queued" }
+                  ],
+                  "changes": [{ "op": "+", "text": "queued SendOrderConfirmation job" }],
+                  "rules": [{ "text": "The email is sent asynchronously", "evidence": "api:app/Jobs/SendOrderConfirmation.php:14" }],
+                  "covers": [1]
+                },
+                {
+                  "n": 5,
+                  "badge": "FLOW",
+                  "title": "The worker sends the email",
+                  "body": "The job mails `OrderConfirmed` to the customer. Any error is caught and **thrown away**, so a failed send looks like a success.",
+                  "show": ["mailer"],
+                  "active": ["l-jobs-mailer"],
+                  "packets": [{ "link": "l-jobs-mailer", "type": "push", "label": "OrderConfirmed" }],
+                  "hud": { "emails": 1 },
+                  "findings": ["F-03"],
+                  "labels": [{ "at": "jobs", "text": "errors swallowed", "icon": "✕" }],
+                  "covers": [1]
+                },
+                {
+                  "n": 6,
+                  "badge": "FINDING",
+                  "title": "A retried webhook runs twice",
+                  "body": "Stripe retries any delivery it does not see acknowledged. The handler never records the event id, so a retry marks the order paid again and queues a **second** email.",
+                  "active": ["l-stripe-webhook", "l-webhook-db"],
+                  "packets": [
+                    { "link": "l-stripe-webhook", "type": "event", "label": "retry: same event id" },
+                    { "link": "l-webhook-db", "type": "failed", "label": "status = paid, again" }
+                  ],
+                  "hud": { "writes": 2, "emails": 2 },
+                  "findings": ["F-02"],
+                  "labels": [{ "at": "webhook-svc", "text": "no event-id check", "icon": "✕" }],
+                  "keyIdea": "Webhooks are delivered at least once. Every handler must be idempotent on the event id.",
+                  "covers": [2]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stateMachines": [
+    {
+      "id": "order-status",
+      "entity": "mysql",
+      "field": "orders.status",
+      "states": ["pending", "paid", "failed", "shipped"],
+      "initial": "pending",
+      "transitions": [
+        { "from": "pending", "to": "paid", "trigger": "Stripe webhook payment_intent.succeeded", "evidence": "api:app/Http/Controllers/StripeWebhookController.php:24" },
+        { "from": "pending", "to": "failed", "trigger": "Stripe webhook payment_intent.payment_failed", "evidence": "api:app/Http/Controllers/StripeWebhookController.php:29" },
+        { "from": "paid", "to": "shipped", "trigger": "Hourly scheduler, once the warehouse sets a tracking number", "evidence": "api:routes/console.php:9-11" }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "high",
+      "title": "The order total comes from the client",
+      "category": "missing-server-validation",
+      "evidence": [
+        "api:app/Http/Controllers/OrderController.php:24",
+        "api:app/Http/Controllers/OrderController.php:18",
+        "web:app/api/cart/route.ts:10"
+      ],
+      "impact": "Anyone with a session can post any total, for example 0.01, and Stripe charges exactly that for the whole cart.",
+      "fix": "Ignore the client total. Load the products by id, sum price × qty on the server, and store and charge that amount."
+    },
+    {
+      "id": "F-02",
+      "severity": "high",
+      "title": "Retried Stripe webhooks are processed twice",
+      "category": "race-idempotency",
+      "evidence": [
+        "api:app/Http/Controllers/StripeWebhookController.php:24",
+        "api:app/Http/Controllers/StripeWebhookController.php:25",
+        "api:app/Http/Controllers/StripeWebhookController.php:14-18"
+      ],
+      "impact": "Every redelivery re-runs the handler: the order is written again and another confirmation email is queued. A late payment_failed can even flip a paid order to failed.",
+      "fix": "Store each processed event id under a unique index and return 200 early for duplicates. Only move an order to paid from pending."
+    },
+    {
+      "id": "F-03",
+      "severity": "med",
+      "title": "Confirmation email failures are swallowed",
+      "category": "silent-failure",
+      "evidence": [
+        "api:app/Jobs/SendOrderConfirmation.php:26",
+        "api:app/Jobs/SendOrderConfirmation.php:24-27"
+      ],
+      "impact": "When the mail driver fails, the job still succeeds: no retry, no log line, and the customer never gets the email.",
+      "fix": "Remove the empty catch so the queue retries the job (set $tries and backoff), or log and report the exception before rethrowing it."
+    },
+    {
+      "id": "F-04",
+      "severity": "med",
+      "title": "Order creation and stock decrement are not in one transaction",
+      "category": "missing-transaction",
+      "evidence": [
+        "api:app/Http/Controllers/OrderController.php:21",
+        "api:app/Http/Controllers/OrderController.php:27-29"
+      ],
+      "impact": "If the request fails after the insert, a pending order exists with only part of its stock taken. Two shoppers can also oversell the last item.",
+      "fix": "Wrap the insert and the decrements in DB::transaction(), lock the product rows with lockForUpdate(), and reject lines with too little stock."
+    },
+    {
+      "id": "F-05",
+      "severity": "low",
+      "title": "The product list loads each category in its own query",
+      "category": "n-plus-one",
+      "evidence": [
+        "api:app/Http/Controllers/ProductController.php:14",
+        "api:app/Http/Controllers/ProductController.php:11"
+      ],
+      "impact": "The home page runs one query per product, so it slows down linearly as the catalog grows.",
+      "fix": "Eager-load the relation: Product::with('category')->where('active', true)->get()."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "system": {
+    "name": "Fixture",
+    "summary": "The smallest map that passes validate-map --strict. Every broken fixture is this map with exactly one defect.",
+    "repos": [{ "id": "app", "path": "src", "stack": "express" }]
+  },
+  "entities": [
+    { "id": "user", "label": "User", "kind": "actor", "evidence": ["app:app/server.js:5"] },
+    { "id": "api", "label": "Notes API", "sub": "server.js", "kind": "service", "repo": "app", "evidence": ["app/server.js:5-9"] },
+    { "id": "db", "label": "Database", "kind": "database", "repo": "app", "evidence": ["app/server.js:6"] }
+  ],
+  "links": [
+    { "id": "l1", "from": "user", "to": "api", "label": "POST /notes", "kind": "request", "evidence": ["route:POST /notes"] },
+    { "id": "l2", "from": "api", "to": "db", "label": "INSERT note", "kind": "write", "evidence": ["app:app/server.js:6"] }
+  ],
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Notes",
+      "color": "sand",
+      "features": [
+        {
+          "id": "create-note",
+          "title": "Create a note",
+          "subtitle": "One request, one write.",
+          "level": "Foundations",
+          "minutes": 1,
+          "goals": ["How a note is stored"],
+          "hud": [{ "key": "writes", "label": "DB writes" }],
+          "flows": [
+            {
+              "id": "main",
+              "title": "Main",
+              "steps": [
+                { "n": 1, "badge": "SETUP", "title": "Start", "body": "A user and the API.", "show": ["user", "api"] },
+                {
+                  "n": 2,
+                  "badge": "FLOW",
+                  "title": "Post",
+                  "body": "The user posts a note.",
+                  "show": ["db"],
+                  "active": ["l1"],
+                  "packets": [{ "link": "l1", "type": "request" }],
+                  "hud": { "writes": 0 },
+                  "rules": [{ "text": "Notes start as drafts", "evidence": "app:app/server.js:6" }],
+                  "covers": [0]
+                },
+                {
+                  "n": 3,
+                  "badge": "FINDING",
+                  "title": "Write",
+                  "body": "The note is written twice.",
+                  "active": ["l2"],
+                  "packets": [{ "link": "l2", "type": "failed" }],
+                  "hud": { "writes": 2 },
+                  "findings": ["F-01"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stateMachines": [
+    {
+      "id": "note-status",
+      "entity": "db",
+      "field": "notes.status",
+      "states": ["draft", "published"],
+      "initial": "draft",
+      "transitions": [{ "from": "draft", "to": "published", "trigger": "POST /notes", "evidence": "app:app/server.js:7" }]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "low",
+      "title": "Two writes without a transaction",
+      "category": "missing-transaction",
+      "evidence": ["app:app/server.js:6-7"],
+      "impact": "A crash between the writes leaves a draft.",
+      "fix": "Wrap both writes in one transaction."
+    }
+  ]
+}

@@ -3,6 +3,94 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses semantic versioning.
 
+## [2.9.0]
+
+### Added
+- **`design-system-atlas` skill** — finds the design system a project already has and documents it. It reads
+  Next.js, React, Vue, Svelte, Tailwind v3 and v4, CSS, SCSS, Less, CSS-in-JS, Laravel Blade, Filament,
+  WordPress (classic, block and headless) and Flutter projects. Three modes: **`discover`** (the default)
+  writes only to `./design-system-atlas/` and never edits the project; **`codify`** also writes the tokens
+  into the project as new files; **`restyle`** re-themes the project to the Designed-to-Scale look on a new
+  git branch, with one commit per step and only after the user confirms the mapping table and the file
+  list. The outputs are `scan.json`, W3C DTCG **`tokens.json`** (primitives, semantic roles with dark
+  values, typography, spacing, radius, shadow, motion, breakpoints and z-index), `tokens.css`,
+  `inventory.json` (components, variants, states and patterns, seeded once and then owned by the agent),
+  `drift.json`, `drift-report.md` and one self-contained **`atlas.html`**. The atlas has chapters, ⌘K
+  search, a light and a dark theme, an RTL toggle, a drawer below 900px, and a **HUD** that shows the
+  design system's health: tokens, hard-coded values, near-duplicates, contrast failures, token coverage
+  and, when it can be measured, RTL readiness.
+- **Drift audit.** `find-drift.mjs` merges near-duplicate colors (CIEDE2000 below 3) and spacing or radius
+  values within 1px, infers the semantic layer, detects the type-scale ratio and the spacing base, and
+  reports near-duplicates, **WCAG 2.x contrast failures**, hard-coded values, off-scale spacing, one-off
+  components, missing focus styles, dark-mode gaps, **RTL readiness** and suspicious values (a six-digit
+  Flutter `Color(0x…)` is fully transparent), each with `file:line` evidence, a
+  severity and a fix. Agent findings, dismissals and hand-corrected semantic roles survive every rebuild
+  and rescan.
+- **`design-system-atlas` scripts** — `scan-tokens.mjs`, `find-drift.mjs`, `build-atlas.mjs` and
+  `emit-tokens.mjs`, which writes the tokens as `css`, a `tailwind` preset, a `wp-theme-json` fragment, a
+  `filament` colors snippet or a `flutter` `ThemeExtension` file, with an optional `--prefix`. References:
+  `stack-adapters.md`, `discovery-playbook.md`, `token-schema.md` and `designed-to-scale-style.md`.
+- **`logic-atlas` skill** — audits the business and system logic of a website, app or backend, one repo or
+  several mapped as one system, splits it into features, and renders an offline **Logic Atlas**:
+  steppable **isometric flow diagrams** for each feature, in which entities appear, packets travel along
+  links, and a HUD and a timeline update step by step. The agent writes **`logic-map.json`** (system,
+  entities, links, chapters, features, flows, steps, state machines and findings) as the single source of
+  truth, with `file:line` evidence (or a `route:`, `migration:`, `job:`, `webhook:`, `cron:`, `event:` or
+  `config:` reference) on every element, and `inferred: true` drawn dashed. Read-only on the audited code.
+- **`validate-map.mjs`** checks the map against `assets/logic-map.schema.json` and then against itself:
+  link endpoints, the ids each step names, HUD keys, goal coverage, state machines, duplicate ids and
+  evidence. `--root` also checks that every `file:line` resolves to a real line, and `--strict` fails on
+  warnings. The build runs the same validation and writes nothing when the map has errors.
+- **Findings in place.** Eleven audit classes (missing server validation, rule drift, dead paths, races and
+  idempotency, missing transactions, N+1, authorization gaps, silent failures, hard-coded config, missing
+  state transitions, timezone and currency bugs) are graded critical, high, med or low and attached to the
+  step where they happen: a rust `FINDING` step badge, finding cards in the guide panel, a `failed`
+  packet that stops mid-link with a red ✕, a rust note on the entity at fault, and a FINDING | WHERE | FIX
+  recap table.
+- **Whole-system views.** Overview, Data, Integrations and Audit findings views (`#/system/overview`,
+  `#/system/data`, `#/system/integrations`, `#/system/findings`), plus hash routes to every step
+  (`#/{feature}/{flow}/{n}`) for links from pull requests and tickets.
+- **`logic-atlas` build outputs.** `build-atlas.mjs` writes `atlas.html`, **`logic-audit.md`** (the system
+  summary, the findings table sorted by severity, and a detail block per finding that links to the steps
+  showing it) and **`overview.mmd`**, a Mermaid flowchart of the whole system with one subgraph per repo.
+  The same map and date always produce byte-identical files.
+- **`map-routes.mjs`** — a regex surface mapper for Next.js, Express, Fastify, Hono, Koa, NestJS, GraphQL,
+  Laravel and Filament, WordPress (classic and headless) and Flutter. It lists routes, handlers, jobs,
+  cron, webhooks, events, middleware, policies, SDK calls, tables, models and state candidates (with
+  declared states that nothing sets) in `surface.json`, as leads for the agent to read. `--repo id=path`
+  maps several repos. References: `stack-adapters.md` (with a multi-repo section), `audit-playbook.md`,
+  `logic-map-schema.md`, `entity-vocabulary.md` and `designed-to-scale-style.md`.
+- **Shared `scale-ui` kit** — `shared/scale-ui/` holds the Designed-to-Scale visual kit that both atlases
+  use: `scale-ui.css` (light and dark tokens, the layout shell, the component recipes and the motion
+  rules), `iso-kit.js` (a dependency-free script that exposes `window.IsoKit` and draws isometric SVG
+  diagrams), a kitchen-sink `shell.html`, a README and the `designed-to-scale-style.md` reference. The
+  builders inline the kit, so every atlas is one file that opens from `file://` with no network request.
+- **`scripts/sync-scale-ui.mjs`** copies the kit into `skills/<skill>/assets/scale-ui/` and the style
+  reference into `skills/<skill>/references/` for both skills; `--check` copies nothing and exits 1 when
+  any copy is missing or stale.
+- **Examples and selftests.** `design-system-atlas/examples/demo/` is a small Next.js and Tailwind shop
+  with a planted contrast failure and a near-duplicate color, plus its finished `design-system-atlas/`
+  output; `logic-atlas/examples/demo/` is a two-repo shop (a Next.js `web/` and a Laravel `api/`) with its
+  finished `logic-atlas/` folder and five findings. Both skills ship an offline `selftest.mjs` (fixtures,
+  determinism, self-containment and the committed examples; 49 checks for `logic-atlas`), and `npm test`
+  now runs `sync-scale-ui.mjs --check` and both selftests.
+
+### Notes
+- Both skills live under `skills/` (`skills/design-system-atlas/`, `skills/logic-atlas/`) rather than at
+  the repository root, so the CLI and `install.sh` discover them like every other skill. The shared kit
+  lives once in `shared/scale-ui/` and is not published; each skill carries its own synced copy.
+- Script names are kebab-case, zero-dependency Node ESM `.mjs` files that make no network requests
+  (`scan-tokens.mjs`, `find-drift.mjs`, `emit-tokens.mjs`, `build-atlas.mjs`, `map-routes.mjs`,
+  `validate-map.mjs`). They need Node 18 or later.
+- The package now requires Node 18 or later (`engines.node` was `>=16`). Node 16 is end-of-life, and
+  `npm test` runs the two new selftests, which need Node 18.
+- No font file is embedded or downloaded. The atlases use the stack
+  `"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace`, which picks up JetBrains Mono when it
+  is installed locally and falls back to the system monospace font otherwise.
+- The `logic-atlas` surface mapper is regex-based static analysis only. It never runs the project, it
+  misses what its patterns do not match, and it can report false positives, so every item is a lead that
+  the agent confirms by reading the code.
+
 ## [2.8.0]
 
 ### Added

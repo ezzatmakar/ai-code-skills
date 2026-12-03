@@ -1,0 +1,1321 @@
+{
+  "analysis": {
+    "clusters": {
+      "color": [
+        {
+          "canonical": "#2563eb",
+          "members": [
+            "#2563eb",
+            "#2e67e0"
+          ]
+        },
+        {
+          "canonical": "#f9fafb",
+          "members": [
+            "#f9fafb",
+            "#f3f4f6"
+          ]
+        }
+      ],
+      "radius": [
+        {
+          "canonical": "6px",
+          "members": [
+            "6px",
+            "7px"
+          ]
+        }
+      ],
+      "spacing": [
+        {
+          "canonical": "16px",
+          "members": [
+            "16px",
+            "15px"
+          ]
+        },
+        {
+          "canonical": "12px",
+          "members": [
+            "12px",
+            "13px"
+          ]
+        }
+      ]
+    },
+    "contrastPairs": [
+      {
+        "bg": "#f3f4f6",
+        "evidence": [
+          "styles/legacy.css:11"
+        ],
+        "fg": "#9ca3af",
+        "large": false,
+        "mode": "light",
+        "pass": false,
+        "ratio": 2.31,
+        "required": 4.5,
+        "selector": ".legacy-note"
+      },
+      {
+        "bg": "#fff4e5",
+        "evidence": [
+          "components/PromoBanner.tsx:13"
+        ],
+        "fg": "#6b7280",
+        "large": false,
+        "mode": "light",
+        "pass": false,
+        "ratio": 4.45,
+        "required": 4.5,
+        "selector": "<button style>"
+      },
+      {
+        "bg": "#2e67e0",
+        "evidence": [
+          "styles/legacy.css:5",
+          "styles/legacy.css:21"
+        ],
+        "fg": "#ffffff",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 5.08,
+        "required": 4.5,
+        "selector": ".legacy-header"
+      },
+      {
+        "bg": "#2563eb",
+        "evidence": [
+          "components/Button.tsx:9"
+        ],
+        "fg": "#ffffff",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 5.17,
+        "required": 4.5,
+        "selector": "class list"
+      },
+      {
+        "bg": "#fef3c7",
+        "evidence": [
+          "components/Badge.tsx:15"
+        ],
+        "fg": "#92400e",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 6.37,
+        "required": 4.5,
+        "selector": "<span class>"
+      },
+      {
+        "bg": "#dcfce7",
+        "evidence": [
+          "components/Badge.tsx:14"
+        ],
+        "fg": "#166534",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 6.49,
+        "required": 4.5,
+        "selector": "<span class>"
+      },
+      {
+        "bg": "#f3f4f6",
+        "evidence": [
+          "components/Badge.tsx:13"
+        ],
+        "fg": "#374151",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 9.37,
+        "required": 4.5,
+        "selector": "<span class>"
+      },
+      {
+        "bg": "#f9fafb",
+        "evidence": [
+          "app/globals.css:57"
+        ],
+        "fg": "#111827",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 16.98,
+        "required": 4.5,
+        "selector": ".surface"
+      },
+      {
+        "bg": "#111827",
+        "evidence": [
+          "app/globals.css:57"
+        ],
+        "fg": "#f9fafb",
+        "large": false,
+        "mode": "dark",
+        "pass": true,
+        "ratio": 16.98,
+        "required": 4.5,
+        "selector": ".surface"
+      },
+      {
+        "bg": "#ffffff",
+        "evidence": [
+          "app/globals.css:33",
+          "app/layout.tsx:10",
+          "components/Button.tsx:10"
+        ],
+        "fg": "#111827",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 17.74,
+        "required": 4.5,
+        "selector": "body"
+      },
+      {
+        "bg": "#111827",
+        "evidence": [
+          "app/checkout/page.tsx:17",
+          "app/page.tsx:34"
+        ],
+        "fg": "#ffffff",
+        "large": false,
+        "mode": "light",
+        "pass": true,
+        "ratio": 17.74,
+        "required": 4.5,
+        "selector": "<button class>"
+      },
+      {
+        "bg": "#0b1120",
+        "evidence": [
+          "app/globals.css:33",
+          "app/layout.tsx:10"
+        ],
+        "fg": "#f9fafb",
+        "large": false,
+        "mode": "dark",
+        "pass": true,
+        "ratio": 18.02,
+        "required": 4.5,
+        "selector": "body"
+      }
+    ],
+    "semantic": [
+      {
+        "dark": {
+          "primitive": "blue-950",
+          "value": "#0b1120"
+        },
+        "evidence": [
+          "app/globals.css:6"
+        ],
+        "primitive": "white",
+        "reason": "declared token --paper matches the surface.paper role by name",
+        "role": "surface.paper",
+        "source": "declared",
+        "token": "--paper",
+        "value": "#ffffff"
+      },
+      {
+        "dark": {
+          "primitive": "gray-900",
+          "value": "#111827"
+        },
+        "evidence": [
+          "app/globals.css:7"
+        ],
+        "primitive": "gray-50",
+        "reason": "declared token --card matches the surface.card role by name",
+        "role": "surface.card",
+        "source": "declared",
+        "token": "--card",
+        "value": "#f9fafb"
+      },
+      {
+        "dark": {
+          "primitive": "gray-50",
+          "value": "#f9fafb"
+        },
+        "evidence": [
+          "app/globals.css:8"
+        ],
+        "primitive": "gray-900",
+        "reason": "declared token --ink matches the ink role by name",
+        "role": "ink",
+        "source": "declared",
+        "token": "--ink",
+        "value": "#111827"
+      },
+      {
+        "dark": {
+          "primitive": "gray-400",
+          "value": "#9ca3af"
+        },
+        "evidence": [
+          "app/globals.css:9"
+        ],
+        "primitive": "gray-500",
+        "reason": "declared token --muted matches the muted role by name",
+        "role": "muted",
+        "source": "declared",
+        "token": "--muted",
+        "value": "#6b7280"
+      },
+      {
+        "dark": {
+          "primitive": "gray-800",
+          "value": "#1f2937"
+        },
+        "evidence": [
+          "app/globals.css:10"
+        ],
+        "primitive": "gray-200",
+        "reason": "declared token --line matches the line role by name",
+        "role": "line",
+        "source": "declared",
+        "token": "--line",
+        "value": "#e5e7eb"
+      },
+      {
+        "dark": {
+          "primitive": "blue-500",
+          "value": "#3b82f6"
+        },
+        "evidence": [
+          "app/globals.css:11"
+        ],
+        "primitive": "blue-600",
+        "reason": "declared token --brand matches the accent.primary role by name",
+        "role": "accent.primary",
+        "source": "declared",
+        "token": "--brand",
+        "value": "#2563eb"
+      },
+      {
+        "dark": null,
+        "evidence": [
+          "app/globals.css:13"
+        ],
+        "primitive": "green-600",
+        "reason": "declared token --success matches the success role by name",
+        "role": "success",
+        "source": "declared",
+        "token": "--success",
+        "value": "#16a34a"
+      },
+      {
+        "dark": null,
+        "evidence": [
+          "app/globals.css:14"
+        ],
+        "primitive": "amber-600",
+        "reason": "declared token --warning matches the warning role by name",
+        "role": "warning",
+        "source": "declared",
+        "token": "--warning",
+        "value": "#d97706"
+      },
+      {
+        "dark": null,
+        "evidence": [
+          "app/globals.css:15"
+        ],
+        "primitive": "red-600",
+        "reason": "declared token --danger matches the danger role by name",
+        "role": "danger",
+        "source": "declared",
+        "token": "--danger",
+        "value": "#dc2626"
+      }
+    ],
+    "spacing": {
+      "base": 4,
+      "offScale": [
+        {
+          "count": 1,
+          "suggestion": "16px",
+          "value": "18px"
+        },
+        {
+          "count": 1,
+          "suggestion": "20px",
+          "value": "22px"
+        }
+      ],
+      "share4": 0.8,
+      "share8": 0.66
+    },
+    "typeScale": {
+      "base": "14px",
+      "medianRatio": 1.083,
+      "name": "minor second",
+      "ratio": 1.067,
+      "sizes": [
+        "12px",
+        "13px",
+        "14px",
+        "15px",
+        "16px",
+        "18px",
+        "24px",
+        "30px"
+      ]
+    }
+  },
+  "dismissed": [],
+  "findings": [
+    {
+      "after": "color #6a717f on #fff4e5 — 4.51:1",
+      "before": "color #6b7280 on #fff4e5 — 4.45:1",
+      "data": {
+        "bg": "#fff4e5",
+        "fg": "#6b7280",
+        "large": false,
+        "mode": "light",
+        "ratio": 4.45,
+        "required": 4.5,
+        "selector": "<button style>",
+        "suggestion": "#6a717f",
+        "suggestionRatio": 4.51
+      },
+      "evidence": [
+        "components/PromoBanner.tsx:13"
+      ],
+      "fix": "Change the text color to #6a717f (same hue, adjusted lightness) or darken the background, so the pair reaches 4.5:1 (WCAG 2.x SC 1.4.3).",
+      "id": "D-01",
+      "key": "contrast|#6b7280 on #fff4e5 (light)|components/PromoBanner.tsx:13",
+      "rule": "contrast",
+      "severity": "high",
+      "source": "engine",
+      "title": "Text #6b7280 on #fff4e5 is 4.45:1 (AA needs 4.5:1)"
+    },
+    {
+      "after": "color #69707b on #f3f4f6 — 4.54:1",
+      "before": "color #9ca3af on #f3f4f6 — 2.31:1",
+      "data": {
+        "bg": "#f3f4f6",
+        "fg": "#9ca3af",
+        "large": false,
+        "mode": "light",
+        "ratio": 2.31,
+        "required": 4.5,
+        "selector": ".legacy-note",
+        "suggestion": "#69707b",
+        "suggestionRatio": 4.54
+      },
+      "evidence": [
+        "styles/legacy.css:11"
+      ],
+      "fix": "Change the text color to #69707b (same hue, adjusted lightness) or darken the background, so the pair reaches 4.5:1 (WCAG 2.x SC 1.4.3).",
+      "id": "D-02",
+      "key": "contrast|#9ca3af on #f3f4f6 (light)|styles/legacy.css:11",
+      "rule": "contrast",
+      "severity": "high",
+      "source": "engine",
+      "title": "Text #9ca3af on #f3f4f6 is 2.31:1 (AA needs 4.5:1)"
+    },
+    {
+      "after": "--brand-ink: light + dark · --danger: light + dark · --success: light + dark · --warning: light + dark",
+      "before": "--brand-ink: #ffffff (light only) · --danger: #dc2626 (light only) · --success: #16a34a (light only) · --warning: #d97706 (light only)",
+      "data": {
+        "tokens": [
+          {
+            "file": "app/globals.css",
+            "light": "#ffffff",
+            "line": 12,
+            "name": "--brand-ink"
+          },
+          {
+            "file": "app/globals.css",
+            "light": "#dc2626",
+            "line": 15,
+            "name": "--danger"
+          },
+          {
+            "file": "app/globals.css",
+            "light": "#16a34a",
+            "line": 13,
+            "name": "--success"
+          },
+          {
+            "file": "app/globals.css",
+            "light": "#d97706",
+            "line": 14,
+            "name": "--warning"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:12",
+        "app/globals.css:13",
+        "app/globals.css:14",
+        "app/globals.css:15"
+      ],
+      "fix": "Give each token a dark value in the dark theme block, checked against the dark surfaces for contrast.",
+      "id": "D-03",
+      "key": "dark-gap|--brand-ink,--danger,--success,--warning|app/globals.css:12",
+      "rule": "dark-gap",
+      "severity": "med",
+      "source": "engine",
+      "title": "4 color tokens have no dark value: --brand-ink, --danger, --success, --warning"
+    },
+    {
+      "after": "--muted",
+      "before": "#6b7280 (1× literal)",
+      "data": {
+        "category": "color",
+        "count": 1,
+        "primitive": "gray-500",
+        "token": "--muted",
+        "value": "#6b7280"
+      },
+      "evidence": [
+        "components/PromoBanner.tsx:13"
+      ],
+      "fix": "Replace the literal with --muted (var(--muted)), or tw.colors.muted if that role fits the usage better.",
+      "id": "D-04",
+      "key": "hard-coded|color #6b7280|components/PromoBanner.tsx:13",
+      "rule": "hard-coded",
+      "severity": "med",
+      "source": "engine",
+      "title": "#6b7280 is hard-coded 1× although --muted has the same value"
+    },
+    {
+      "after": "--brand-ink",
+      "before": "#ffffff (2× literal)",
+      "data": {
+        "category": "color",
+        "count": 2,
+        "primitive": "white",
+        "token": "--brand-ink",
+        "value": "#ffffff"
+      },
+      "evidence": [
+        "styles/legacy.css:5",
+        "styles/legacy.css:21"
+      ],
+      "fix": "Replace the literal with --brand-ink (var(--brand-ink)), or --paper / tw.colors.paper if that role fits the usage better.",
+      "id": "D-05",
+      "key": "hard-coded|color #ffffff|styles/legacy.css:5",
+      "rule": "hard-coded",
+      "severity": "med",
+      "source": "engine",
+      "title": "#ffffff is hard-coded 2× although --brand-ink has the same value"
+    },
+    {
+      "after": "tw.colors.brand-700",
+      "before": "#1d4ed8 (1× literal)",
+      "data": {
+        "category": "color",
+        "count": 1,
+        "primitive": "blue-700",
+        "token": "tw.colors.brand-700",
+        "value": "#1d4ed8"
+      },
+      "evidence": [
+        "styles/legacy.css:30"
+      ],
+      "fix": "Replace the literal with tw.colors.brand-700.",
+      "id": "D-06",
+      "key": "hard-coded|color #1d4ed8|styles/legacy.css:30",
+      "rule": "hard-coded",
+      "severity": "med",
+      "source": "engine",
+      "title": "#1d4ed8 is hard-coded 1× although tw.colors.brand-700 has the same value"
+    },
+    {
+      "after": "--danger",
+      "before": "#dc2626 (1× literal)",
+      "data": {
+        "category": "color",
+        "count": 1,
+        "primitive": "red-600",
+        "token": "--danger",
+        "value": "#dc2626"
+      },
+      "evidence": [
+        "styles/legacy.css:43"
+      ],
+      "fix": "Replace the literal with --danger (var(--danger)).",
+      "id": "D-07",
+      "key": "hard-coded|color #dc2626|styles/legacy.css:43",
+      "rule": "hard-coded",
+      "severity": "med",
+      "source": "engine",
+      "title": "#dc2626 is hard-coded 1× although --danger has the same value"
+    },
+    {
+      "after": "<button> copy-paste: focus-visible",
+      "before": "<button> copy-paste: no states",
+      "data": {
+        "component": "copy-button",
+        "globalFocus": false,
+        "kind": "button",
+        "source": "copy-paste"
+      },
+      "evidence": [
+        "app/checkout/page.tsx:17",
+        "app/page.tsx:34"
+      ],
+      "fix": "Add focus-visible styles (for example focus-visible:ring-2 focus-visible:ring-offset-2) so keyboard users can see where they are (WCAG 2.4.7).",
+      "id": "D-08",
+      "key": "missing-focus|copy-button|app/checkout/page.tsx:17",
+      "rule": "missing-focus",
+      "severity": "med",
+      "source": "engine",
+      "title": "<button> copy-paste has no focus style"
+    },
+    {
+      "after": ".btn-legacy, .btn-legacy-outline: hover, focus-visible",
+      "before": ".btn-legacy, .btn-legacy-outline: hover",
+      "data": {
+        "component": "css-btn",
+        "globalFocus": false,
+        "kind": "button",
+        "source": "selector"
+      },
+      "evidence": [
+        "styles/legacy.css:18",
+        "styles/legacy.css:29",
+        "styles/legacy.css:33"
+      ],
+      "fix": "Add a .btn-legacy:focus-visible, .btn-legacy-outline:focus-visible rule with a visible outline (for example 2px solid with a 2px offset).",
+      "id": "D-09",
+      "key": "missing-focus|css-btn|styles/legacy.css:18",
+      "rule": "missing-focus",
+      "severity": "med",
+      "source": "engine",
+      "title": ".btn-legacy, .btn-legacy-outline have no focus style"
+    },
+    {
+      "after": "#f9fafb via --card (color.primitive.gray-50)",
+      "before": "#f9fafb (3×) · #f3f4f6 (2×)",
+      "data": {
+        "canonical": "#f9fafb",
+        "category": "color",
+        "members": [
+          {
+            "count": 3,
+            "declaredAs": [
+              "--card",
+              "tw.colors.card"
+            ],
+            "deltaE": 0,
+            "value": "#f9fafb"
+          },
+          {
+            "count": 2,
+            "declaredAs": [],
+            "deltaE": 1.32,
+            "value": "#f3f4f6"
+          }
+        ]
+      },
+      "evidence": [
+        "components/Badge.tsx:13",
+        "styles/legacy.css:12"
+      ],
+      "fix": "Replace #f3f4f6 with the --card token (#f9fafb). The difference is below ΔE2000 3, which people cannot reliably tell apart.",
+      "id": "D-10",
+      "key": "near-duplicate|color #f9fafb|components/Badge.tsx:13",
+      "rule": "near-duplicate",
+      "severity": "med",
+      "source": "engine",
+      "title": "2 near-identical colors should be one: #f9fafb"
+    },
+    {
+      "after": "#2563eb via --brand (color.primitive.blue-600)",
+      "before": "#2563eb (8×) · #2e67e0 (5×)",
+      "data": {
+        "canonical": "#2563eb",
+        "category": "color",
+        "members": [
+          {
+            "count": 8,
+            "declaredAs": [
+              "--brand",
+              "tw.colors.brand-600"
+            ],
+            "deltaE": 0,
+            "value": "#2563eb"
+          },
+          {
+            "count": 5,
+            "declaredAs": [],
+            "deltaE": 1.82,
+            "value": "#2e67e0"
+          }
+        ]
+      },
+      "evidence": [
+        "components/PromoBanner.tsx:7",
+        "styles/legacy.css:4",
+        "styles/legacy.css:20",
+        "styles/legacy.css:34",
+        "styles/legacy.css:35"
+      ],
+      "fix": "Replace #2e67e0 with the --brand token (#2563eb). The difference is below ΔE2000 3, which people cannot reliably tell apart.",
+      "id": "D-11",
+      "key": "near-duplicate|color #2563eb|components/PromoBanner.tsx:7",
+      "rule": "near-duplicate",
+      "severity": "med",
+      "source": "engine",
+      "title": "2 near-identical colors should be one: #2563eb"
+    },
+    {
+      "after": "ps-6 · pe-4 · ms-4 · ms-auto",
+      "before": "pl-6 · pr-4 · ml-4 · ml-auto",
+      "data": {
+        "logical": 2,
+        "physical": 9,
+        "replacements": [
+          {
+            "from": "pl-6",
+            "to": "ps-6"
+          },
+          {
+            "from": "pr-4",
+            "to": "pe-4"
+          },
+          {
+            "from": "ml-4",
+            "to": "ms-4"
+          },
+          {
+            "from": "ml-auto",
+            "to": "ms-auto"
+          },
+          {
+            "from": "pl-3",
+            "to": "ps-3"
+          },
+          {
+            "from": "text-left",
+            "to": "text-start"
+          },
+          {
+            "from": "margin-left: 13px",
+            "to": "margin-inline-start: 13px"
+          },
+          {
+            "from": "float: right",
+            "to": "float: end"
+          },
+          {
+            "from": "text-align: right",
+            "to": "text-align: end"
+          }
+        ],
+        "score": 18
+      },
+      "evidence": [
+        "components/PromoBanner.tsx:5",
+        "components/PromoBanner.tsx:7",
+        "components/PromoBanner.tsx:12",
+        "styles/legacy.css:7",
+        "styles/legacy.css:40",
+        "styles/legacy.css:41"
+      ],
+      "fix": "Swap physical properties and utilities for logical ones (ms-/me-/ps-/pe-, text-start, margin-inline-start, EdgeInsetsDirectional) so the layout mirrors under dir=\"rtl\".",
+      "id": "D-12",
+      "key": "rtl|physical-properties|components/PromoBanner.tsx:5",
+      "rule": "rtl",
+      "severity": "med",
+      "source": "engine",
+      "title": "RTL readiness 18%: 9 physical vs 2 logical properties"
+    },
+    {
+      "after": "fontSize tokens from tokens.json",
+      "before": "14px (1×) · 15px (2×) · 30px (1×) · 13px (1×) · 16px (1×) · 24px (1×)",
+      "data": {
+        "category": "fontSize",
+        "count": 7,
+        "values": [
+          {
+            "count": 1,
+            "value": "14px"
+          },
+          {
+            "count": 2,
+            "value": "15px"
+          },
+          {
+            "count": 1,
+            "value": "30px"
+          },
+          {
+            "count": 1,
+            "value": "13px"
+          },
+          {
+            "count": 1,
+            "value": "16px"
+          },
+          {
+            "count": 1,
+            "value": "24px"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:35",
+        "app/globals.css:40",
+        "app/globals.css:46",
+        "components/PromoBanner.tsx:6",
+        "styles/legacy.css:13",
+        "styles/legacy.css:24",
+        "styles/legacy.css:42"
+      ],
+      "fix": "Reference the fontSize tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-13",
+      "key": "hard-coded|fontSize|app/globals.css:35",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "7 hard-coded fontSize values (6 distinct)"
+    },
+    {
+      "after": "lineHeight tokens from tokens.json",
+      "before": "1.2 (1×) · 1.25 (1×) · 1.5 (1×)",
+      "data": {
+        "category": "lineHeight",
+        "count": 3,
+        "values": [
+          {
+            "count": 1,
+            "value": "1.2"
+          },
+          {
+            "count": 1,
+            "value": "1.25"
+          },
+          {
+            "count": 1,
+            "value": "1.5"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:36",
+        "app/globals.css:41",
+        "app/globals.css:47"
+      ],
+      "fix": "Reference the lineHeight tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-14",
+      "key": "hard-coded|lineHeight|app/globals.css:36",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "3 hard-coded lineHeight values (3 distinct)"
+    },
+    {
+      "after": "letterSpacing tokens from tokens.json",
+      "before": "-0.025em (1×)",
+      "data": {
+        "category": "letterSpacing",
+        "count": 1,
+        "values": [
+          {
+            "count": 1,
+            "value": "-0.025em"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:42"
+      ],
+      "fix": "Reference the letterSpacing tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-15",
+      "key": "hard-coded|letterSpacing|app/globals.css:42",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "1 hard-coded letterSpacing value (1 distinct)"
+    },
+    {
+      "after": "spacing tokens from tokens.json",
+      "before": "16px (1×) · 24px (1×) · 32px (2×) · 10px (2×) · 13px (1×) · 14px (1×)",
+      "data": {
+        "category": "spacing",
+        "count": 14,
+        "values": [
+          {
+            "count": 1,
+            "value": "16px"
+          },
+          {
+            "count": 1,
+            "value": "24px"
+          },
+          {
+            "count": 2,
+            "value": "32px"
+          },
+          {
+            "count": 2,
+            "value": "10px"
+          },
+          {
+            "count": 1,
+            "value": "13px"
+          },
+          {
+            "count": 1,
+            "value": "14px"
+          },
+          {
+            "count": 1,
+            "value": "15px"
+          },
+          {
+            "count": 1,
+            "value": "18px"
+          },
+          {
+            "count": 1,
+            "value": "22px"
+          },
+          {
+            "count": 1,
+            "value": "48px"
+          },
+          {
+            "count": 1,
+            "value": "64px"
+          },
+          {
+            "count": 1,
+            "value": "6px"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:51",
+        "app/globals.css:52",
+        "app/globals.css:61",
+        "app/globals.css:77",
+        "components/PromoBanner.tsx:13",
+        "styles/legacy.css:6",
+        "styles/legacy.css:7",
+        "styles/legacy.css:14",
+        "styles/legacy.css:22"
+      ],
+      "fix": "Reference the spacing tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-16",
+      "key": "hard-coded|spacing|app/globals.css:51",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "14 hard-coded spacing values (12 distinct)"
+    },
+    {
+      "after": "border tokens from tokens.json",
+      "before": "1px (2×) · 2px (1×)",
+      "data": {
+        "category": "border",
+        "count": 3,
+        "values": [
+          {
+            "count": 2,
+            "value": "1px"
+          },
+          {
+            "count": 1,
+            "value": "2px"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:58",
+        "app/globals.css:72",
+        "styles/legacy.css:34"
+      ],
+      "fix": "Reference the border tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-17",
+      "key": "hard-coded|border|app/globals.css:58",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "3 hard-coded border values (2 distinct)"
+    },
+    {
+      "after": "duration tokens from tokens.json",
+      "before": "150ms (1×) · 180ms (1×)",
+      "data": {
+        "category": "duration",
+        "count": 2,
+        "values": [
+          {
+            "count": 1,
+            "value": "150ms"
+          },
+          {
+            "count": 1,
+            "value": "180ms"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:67",
+        "styles/legacy.css:26"
+      ],
+      "fix": "Reference the duration tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-18",
+      "key": "hard-coded|duration|app/globals.css:67",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "2 hard-coded duration values (2 distinct)"
+    },
+    {
+      "after": "easing tokens from tokens.json",
+      "before": "ease-in-out (1×) · ease-out (1×)",
+      "data": {
+        "category": "easing",
+        "count": 2,
+        "values": [
+          {
+            "count": 1,
+            "value": "ease-in-out"
+          },
+          {
+            "count": 1,
+            "value": "ease-out"
+          }
+        ]
+      },
+      "evidence": [
+        "app/globals.css:67",
+        "styles/legacy.css:26"
+      ],
+      "fix": "Reference the easing tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-19",
+      "key": "hard-coded|easing|app/globals.css:67",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "2 hard-coded easing values (2 distinct)"
+    },
+    {
+      "after": "color.primitive.amber-50",
+      "before": "#fff4e5 (2× literal)",
+      "data": {
+        "category": "color",
+        "count": 2,
+        "primitive": "amber-50",
+        "token": null,
+        "value": "#fff4e5"
+      },
+      "evidence": [
+        "components/PromoBanner.tsx:5",
+        "components/PromoBanner.tsx:13"
+      ],
+      "fix": "Add #fff4e5 to the token set as color.primitive.amber-50, or map it to the closest semantic token, then reference the token instead of the literal.",
+      "id": "D-20",
+      "key": "hard-coded|color #fff4e5|components/PromoBanner.tsx:5",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "#fff4e5 is hard-coded 2× and has no token"
+    },
+    {
+      "after": "radius tokens from tokens.json",
+      "before": "6px (1×) · 10px (1×) · 7px (1×)",
+      "data": {
+        "category": "radius",
+        "count": 3,
+        "values": [
+          {
+            "count": 1,
+            "value": "6px"
+          },
+          {
+            "count": 1,
+            "value": "10px"
+          },
+          {
+            "count": 1,
+            "value": "7px"
+          }
+        ]
+      },
+      "evidence": [
+        "components/PromoBanner.tsx:5",
+        "styles/legacy.css:15",
+        "styles/legacy.css:23"
+      ],
+      "fix": "Reference the radius tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-21",
+      "key": "hard-coded|radius|components/PromoBanner.tsx:5",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "3 hard-coded radius values (3 distinct)"
+    },
+    {
+      "after": "color.primitive.amber-700",
+      "before": "#b45309 (1× literal)",
+      "data": {
+        "category": "color",
+        "count": 1,
+        "primitive": "amber-700",
+        "token": null,
+        "value": "#b45309"
+      },
+      "evidence": [
+        "components/PromoBanner.tsx:6"
+      ],
+      "fix": "Add #b45309 to the token set as color.primitive.amber-700, or map it to the closest semantic token, then reference the token instead of the literal.",
+      "id": "D-22",
+      "key": "hard-coded|color #b45309|components/PromoBanner.tsx:6",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "#b45309 is hard-coded 1× and has no token"
+    },
+    {
+      "after": "color.primitive.gray-400",
+      "before": "#9ca3af (1× literal)",
+      "data": {
+        "category": "color",
+        "count": 1,
+        "primitive": "gray-400",
+        "token": null,
+        "value": "#9ca3af"
+      },
+      "evidence": [
+        "styles/legacy.css:11"
+      ],
+      "fix": "Add #9ca3af to the token set as color.primitive.gray-400, or map it to the closest semantic token, then reference the token instead of the literal.",
+      "id": "D-23",
+      "key": "hard-coded|color #9ca3af|styles/legacy.css:11",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "#9ca3af is hard-coded 1× and has no token"
+    },
+    {
+      "after": "fontWeight tokens from tokens.json",
+      "before": "600 (1×)",
+      "data": {
+        "category": "fontWeight",
+        "count": 1,
+        "values": [
+          {
+            "count": 1,
+            "value": "600"
+          }
+        ]
+      },
+      "evidence": [
+        "styles/legacy.css:25"
+      ],
+      "fix": "Reference the fontWeight tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-24",
+      "key": "hard-coded|fontWeight|styles/legacy.css:25",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "1 hard-coded fontWeight value (1 distinct)"
+    },
+    {
+      "after": "zIndex tokens from tokens.json",
+      "before": "10 (1×)",
+      "data": {
+        "category": "zIndex",
+        "count": 1,
+        "values": [
+          {
+            "count": 1,
+            "value": "10"
+          }
+        ]
+      },
+      "evidence": [
+        "styles/legacy.css:44"
+      ],
+      "fix": "Reference the zIndex tokens in tokens.css (or the Tailwind theme) instead of literal values.",
+      "id": "D-25",
+      "key": "hard-coded|zIndex|styles/legacy.css:44",
+      "rule": "hard-coded",
+      "severity": "low",
+      "source": "engine",
+      "title": "1 hard-coded zIndex value (1 distinct)"
+    },
+    {
+      "after": "12px",
+      "before": "12px (6×) · 13px (1×)",
+      "data": {
+        "canonical": "12px",
+        "category": "spacing",
+        "members": [
+          {
+            "count": 6,
+            "delta": 0,
+            "value": "12px"
+          },
+          {
+            "count": 1,
+            "delta": 1,
+            "value": "13px"
+          }
+        ]
+      },
+      "evidence": [
+        "styles/legacy.css:7"
+      ],
+      "fix": "Use 12px everywhere 13px appears; a 1px difference reads as a mistake, not a step.",
+      "id": "D-26",
+      "key": "near-duplicate|spacing 12px|styles/legacy.css:7",
+      "rule": "near-duplicate",
+      "severity": "low",
+      "source": "engine",
+      "title": "Spacing 13px is within 1px of 12px"
+    },
+    {
+      "after": "16px",
+      "before": "16px (10×) · 15px (1×)",
+      "data": {
+        "canonical": "16px",
+        "category": "spacing",
+        "members": [
+          {
+            "count": 10,
+            "delta": 0,
+            "value": "16px"
+          },
+          {
+            "count": 1,
+            "delta": 1,
+            "value": "15px"
+          }
+        ]
+      },
+      "evidence": [
+        "styles/legacy.css:14"
+      ],
+      "fix": "Use 16px everywhere 15px appears; a 1px difference reads as a mistake, not a step.",
+      "id": "D-27",
+      "key": "near-duplicate|spacing 16px|styles/legacy.css:14",
+      "rule": "near-duplicate",
+      "severity": "low",
+      "source": "engine",
+      "title": "Spacing 15px is within 1px of 16px"
+    },
+    {
+      "after": "6px",
+      "before": "6px (4×) · 7px (1×)",
+      "data": {
+        "canonical": "6px",
+        "category": "radius",
+        "members": [
+          {
+            "count": 4,
+            "delta": 0,
+            "value": "6px"
+          },
+          {
+            "count": 1,
+            "delta": 1,
+            "value": "7px"
+          }
+        ]
+      },
+      "evidence": [
+        "styles/legacy.css:15"
+      ],
+      "fix": "Use 6px everywhere 7px appears; a 1px difference reads as a mistake, not a step.",
+      "id": "D-28",
+      "key": "near-duplicate|radius 6px|styles/legacy.css:15",
+      "rule": "near-duplicate",
+      "severity": "low",
+      "source": "engine",
+      "title": "Radius 7px is within 1px of 6px"
+    },
+    {
+      "after": "20px",
+      "before": "22px",
+      "data": {
+        "base": 4,
+        "category": "spacing",
+        "count": 1,
+        "suggestion": "20px",
+        "value": "22px"
+      },
+      "evidence": [
+        "styles/legacy.css:6"
+      ],
+      "fix": "Snap 22px to 20px, the nearest step of the 4px spacing scale.",
+      "id": "D-29",
+      "key": "off-scale|spacing 22px|styles/legacy.css:6",
+      "rule": "off-scale",
+      "severity": "low",
+      "source": "engine",
+      "title": "Spacing 22px is off the 4px scale"
+    },
+    {
+      "after": "16px",
+      "before": "18px",
+      "data": {
+        "base": 4,
+        "category": "spacing",
+        "count": 1,
+        "suggestion": "16px",
+        "value": "18px"
+      },
+      "evidence": [
+        "styles/legacy.css:22"
+      ],
+      "fix": "Snap 18px to 16px, the nearest step of the 4px spacing scale.",
+      "id": "D-30",
+      "key": "off-scale|spacing 18px|styles/legacy.css:22",
+      "rule": "off-scale",
+      "severity": "low",
+      "source": "engine",
+      "title": "Spacing 18px is off the 4px scale"
+    },
+    {
+      "after": "PromoBanner built from existing components and tokens",
+      "before": "PromoBanner: 8 literal values, used 1×",
+      "data": {
+        "component": "promo-banner",
+        "hardCoded": 8,
+        "tokenized": 7,
+        "usages": 1
+      },
+      "evidence": [
+        "app/page.tsx:9",
+        "components/PromoBanner.tsx:3"
+      ],
+      "fix": "Rebuild PromoBanner from the shared components and tokens (or promote it to a documented pattern) so it follows the theme, dark mode and RTL.",
+      "id": "D-31",
+      "key": "one-off|promo-banner|app/page.tsx:9",
+      "rule": "one-off",
+      "severity": "low",
+      "source": "engine",
+      "title": "PromoBanner is a one-off with 8 hard-coded values"
+    }
+  ],
+  "metrics": {
+    "bySeverity": {
+      "high": 2,
+      "low": 19,
+      "med": 10
+    },
+    "contrastFails": 2,
+    "coverage": 69,
+    "findings": 31,
+    "hardCoded": 53,
+    "nearDupes": 5,
+    "rtlScore": 18,
+    "tokens": 23
+  },
+  "tool": "design-system-atlas",
+  "version": "1.0.0"
+}

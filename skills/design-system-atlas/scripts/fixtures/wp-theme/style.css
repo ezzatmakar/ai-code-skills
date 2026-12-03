@@ -1,0 +1,17 @@
+/*
+Theme Name: Fixture Block Theme
+Author: design-system-atlas selftest
+Version: 1.0.0
+*/
+
+.wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--contrast);
+  color: var(--wp--preset--color--base);
+}
+
+.site-footer {
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--wp--custom--radius--card);
+  color: #8a8a8a;
+  background: #f2f2f2;
+}

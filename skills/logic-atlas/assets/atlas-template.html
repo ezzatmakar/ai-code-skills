@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="logic-atlas">
+<title>__ATLAS_TITLE__</title>
+<!--
+  Logic Atlas template. build-atlas.mjs inlines scale-ui.css, iso-kit.js,
+  atlas-app.js and the atlas data into this file, so the result is one
+  self-contained page that works from disk and never touches the network.
+-->
+<style>
+/*__SCALE_UI_CSS__*/
+</style>
+<style>
+/* ---- logic-atlas additions on top of scale-ui ------------------------- */
+
+/* The kit sets display on many components, which beats the hidden
+   attribute; keep hidden elements hidden everywhere. */
+[hidden] { display: none !important; }
+
+.topbar-meta { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.show-narrow { display: none; }
+@media (max-width: 900px) { .show-narrow { display: inline-flex; } }
+
+/* Search: a results list under the top-bar field; below 900px the field
+   opens as an overlay at the top of the screen. */
+.search-wrap { position: relative; }
+.search-results {
+  position: absolute; inset-block-start: calc(100% + 6px); inset-inline-end: 0; z-index: 70;
+  inline-size: min(460px, 92vw); max-block-size: 62vh; overflow: auto;
+  display: grid; gap: 2px; padding: 6px;
+  background: var(--card); border: 1px solid var(--ink); border-radius: 12px; box-shadow: var(--toast-shadow);
+}
+.search-item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: center;
+  inline-size: 100%; padding: 6px 8px; text-align: start;
+  background: transparent; border: 1px solid transparent; border-radius: 8px; font-size: 12px;
+}
+.search-item > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-item:hover, .search-item.is-active { background: var(--green-tile); border-color: var(--green-tile-line); }
+.search-item .badge { grid-row: span 2; }
+.search-item .sub { grid-column: 2; font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-empty { padding: 8px; font-size: 12px; color: var(--muted); }
+@media (max-width: 900px) {
+  .search-wrap.is-open {
+    display: block !important; position: fixed; z-index: 80;
+    inset-block-start: 8px; inset-inline: 12px;
+  }
+  .search-wrap.is-open .search { inline-size: auto; background: var(--card); border-color: var(--ink); box-shadow: var(--toast-shadow); }
+  .search-wrap.is-open .search-results { inline-size: 100%; }
+}
+
+/* Sidebar at 220px: the count never clips, the name ellipsizes, and nothing
+   scrolls sideways. .tree and .tree-children are grids, so they need a
+   minmax(0, 1fr) track or a long name widens the column. */
+.sidebar-scroll { overflow-x: hidden; }
+.tree, .tree-children { grid-template-columns: minmax(0, 1fr); }
+.tree > .folder, .tree-children > li { min-width: 0; }
+.folder-row { min-width: 0; }
+.folder-count { flex: none; font-size: 10px; white-space: nowrap; }
+.tree-item { min-width: 0; }
+.tree-item > .label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-item > .is-done { flex: none; font-weight: 800; }
+
+/* Next/Back: only the label ellipsizes; the arrow keeps its own box and
+   mirrors under RTL through .flip-rtl. */
+.step-actions button .btn-label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.step-actions button .btn-arrow { flex: none; overflow: visible; text-overflow: clip; }
+.step-actions .btn-ghost { flex: none; }
+.step-actions button:disabled { opacity: .45; cursor: default; }
+
+/* Stage: the iso SVG and the HTML views share the stage card. */
+.stage > .atlas-view { position: relative; z-index: 1; flex: 1 1 0; min-block-size: 220px; overflow: auto; padding: 4px 2px; }
+.view-note { font-size: 12px; color: var(--muted); margin-block-end: 10px; max-inline-size: 80ch; }
+.empty-note { padding: 18px; text-align: center; color: var(--muted); font-size: 12.5px; }
+.legend-note { font-style: italic; }
+.legend-ring { background: transparent !important; border: 2px solid var(--pk-handshake) !important; }
+.legend-x { display: inline-grid; place-items: center; inline-size: 12px; block-size: 12px; margin-inline-end: 4px; border-radius: 50%; background: var(--pk-failed); color: #fff; font-size: 8px; font-weight: 800; vertical-align: -2px; border: 1px solid var(--edge); }
+
+/* A finding note on the stage: iso-kit draws pills with inline fills, so the
+   rust variant has to override them. */
+.iso-stage .ik-label.la-note-finding > rect:nth-child(2) { fill: color-mix(in srgb, var(--rust) 26%, var(--card)) !important; stroke: var(--rust) !important; }
+.iso-stage .ik-label.la-note-finding > text { fill: var(--ink) !important; }
+.iso-stage .ik-label.la-note-finding > rect:nth-child(1) { fill: var(--rust) !important; }
+
+/* Entities and links a step does not use stay readable: iso-kit mutes them
+   with inline opacity (.38 and .25), which these rules raise. */
+.iso-stage .ik-node.is-muted { opacity: .6 !important; }
+.iso-stage .ik-link.is-muted { opacity: .42 !important; }
+
+/* Link captions are placed by the app. On the overview they show only for
+   the links that touch the hovered, focused or selected node. */
+svg.la-overview .ik-link > .ik-link-label { display: none; }
+svg.la-overview .ik-link.show-label > .ik-link-label { display: inline; }
+
+/* Requirements as an HTML block under the diagram, below 900px. */
+.req-card { position: relative; z-index: 1; padding: 10px 12px; background: var(--card); border: 1px solid var(--ink); border-radius: 10px; box-shadow: 1.5px 2.5px 0 var(--drop); font-size: 12px; }
+.req-card .eyebrow { display: block; margin-block-end: 6px; }
+.req-card dl { margin: 0; display: grid; gap: 2px; }
+.req-card dl > div { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 12px; padding: 3px 8px; border-radius: 5px; }
+.req-card dl > div.is-hl { background: var(--green-tile); outline: 1px solid var(--green-tile-line); }
+.req-card dt { color: var(--muted); font-weight: 600; }
+.req-card dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+/* Below 900px a stage showing the diagram is as tall as its content; the
+   HTML system views keep the kit's stage height. */
+@media (max-width: 900px) {
+  .stage.is-diagram { block-size: auto; }
+  .stage.is-diagram > svg#iso { flex: none; min-block-size: 260px; }
+}
+
+/* Overview nodes are focusable; show the focus as the green glow plus a ring. */
+.iso-stage .ik-node[tabindex] { cursor: pointer; }
+.iso-stage .ik-node[tabindex]:focus { outline: none; }
+.iso-stage .ik-node[tabindex]:focus-visible { outline: 2px solid var(--green-3); outline-offset: 2px; }
+.iso-stage .ik-node[tabindex]:focus-visible .ik-glow { opacity: .85 !important; }
+
+/* Node popover on the overview map. */
+.node-pop {
+  position: absolute; z-index: 5; inline-size: min(300px, calc(100% - 24px));
+  display: flex; flex-direction: column; gap: 8px; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--ink); border-radius: 12px; box-shadow: var(--toast-shadow);
+  font-size: 12px;
+}
+.node-pop .pop-head { display: flex; align-items: flex-start; gap: 8px; }
+.node-pop .pop-title { font-weight: 800; font-size: 13px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.node-pop .pop-close { flex: none; inline-size: 24px; block-size: 24px; padding: 0; font-size: 14px; }
+.node-pop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.node-pop a { font-weight: 600; }
+/* The overview's entity index: one button per entity, the keyboard and
+   screen reader path to the same popover the map nodes open. */
+.entity-index { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.entity-index button { font: inherit; font-size: 11.5px; font-weight: 600; padding: 2px 8px; color: var(--ink); background: var(--card); border: 1px solid var(--line-strong, var(--line)); border-radius: 999px; cursor: pointer; }
+.entity-index button:hover { border-color: var(--ink); }
+.entity-index button:focus-visible { outline: 2px solid var(--green-3); outline-offset: 2px; }
+/* Evidence chips: monospace, click to copy. */
+.ev-chip {
+  display: inline-block; max-inline-size: 100%; padding: 1px 6px;
+  font-family: var(--font); font-size: 10.5px; font-weight: 500; line-height: 1.5; text-align: start;
+  color: var(--ink-2); background: var(--card); border: 1px solid var(--line-strong); border-radius: 5px;
+  overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; cursor: copy;
+}
+.ev-chip:hover { border-color: var(--ink); }
+.ev-list { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* Guide body rendered from the markdown subset. */
+.step-body { display: grid; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.step-body ul, .step-body ol { margin: 0; padding-inline-start: 18px; display: grid; gap: 3px; }
+.step-body code, .recap-table code, .finding-card code {
+  font-size: 11.5px; padding: 0 4px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow-wrap: anywhere;
+}
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 12px; }
+.rules li { display: grid; gap: 3px; }
+.rules li > .ev-chip { justify-self: start; }
+
+/* Finding cards (guide, integrations, findings view). */
+.finding-card { display: grid; gap: 5px; padding: 9px 11px; background: color-mix(in srgb, var(--rust) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--rust) 45%, var(--line)); border-inline-start: 3px solid var(--rust); border-radius: 9px; font-size: 12px; }
+.finding-card .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.finding-card .ttl { font-weight: 800; }
+.finding-card .k { font-weight: 700; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .02em; margin-inline-end: 4px; }
+.sev { display: inline-flex; align-items: center; padding: 0 7px; font-size: 10px; font-weight: 700; line-height: 17px; text-transform: uppercase; letter-spacing: .04em; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); white-space: nowrap; }
+.sev-critical { background: var(--rust); color: #1d1b18; }
+.sev-high { background: color-mix(in srgb, var(--rust) 40%, var(--card)); }
+.sev-med { background: var(--orange); }
+.sev-low { background: var(--tag-time); }
+
+/* Recap panel under the stage. */
+.recap-panel { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.recap-panel .recap-table { min-inline-size: 520px; }
+.recap-scroll { overflow-x: auto; }
+.sheet.has-recap .stage { min-block-size: 280px; }
+
+/* Flow tabs above the timeline. */
+.flow-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.flow-tabs .nav-pill { block-size: 26px; padding: 0 12px; font-size: 12px; border-color: var(--line); }
+.tl-label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Learn card */
+.learn-card .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.learn-card .row-between .muted { font-size: 11px; }
+.learn-card .checklist label { cursor: default; }
+.learn-card .checklist input:disabled + .check-box { opacity: 1; }
+
+/* Whole System views */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.sys-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sys-card h3 { font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+.sys-card .meta { font-size: 11px; color: var(--muted); }
+.sys-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+.sys-card li { overflow-wrap: anywhere; }
+.sys-section { display: flex; flex-direction: column; gap: 10px; margin-block-end: 16px; }
+.sys-section > .eyebrow { display: block; }
+.sm-scroll { overflow-x: auto; padding-block: 4px; }
+.sm-svg { display: block; direction: ltr; unicode-bidi: isolate; font-family: var(--font); }
+.sm-svg .sm-state rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+.sm-svg .sm-state.is-initial rect { fill: var(--green); }
+.sm-svg .sm-state.is-terminal rect { fill: var(--violet-tile); }
+.sm-svg .sm-state text { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.sm-svg .sm-arc { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sm-svg .sm-arc.is-inferred { stroke-dasharray: 4 3; }
+.sm-svg .sm-num circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.sm-svg .sm-num text { fill: var(--ink); font-size: 10px; font-weight: 800; }
+.sm-svg .sm-arrow { fill: var(--ink); }
+.sm-svg .sm-start { fill: var(--ink); }
+.summary-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.findings-table td:first-child { min-inline-size: 180px; }
+.findings-table td { overflow-wrap: anywhere; }
+.findings-table .place { display: block; margin-block-start: 3px; font-size: 11px; }
+@media (max-width: 900px) {
+  .recap-panel .recap-table { min-inline-size: 440px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" type="button" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+    </button>
+    <a class="brand" id="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span id="brand-name"></span></a>
+    <nav class="topnav" id="topnav"></nav>
+    <span class="spacer"></span>
+    <span class="topbar-meta hide-narrow" id="extracted"></span>
+    <div class="search-wrap hide-narrow" id="search-wrap">
+      <label class="search">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <span class="visually-hidden" id="search-label"></span>
+        <input id="search" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results">
+        <kbd class="kbd" id="search-kbd">⌘K</kbd>
+      </label>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <button class="btn-ghost btn-icon show-narrow" id="search-open" type="button">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+    </button>
+    <button class="btn-ghost btn-icon" id="theme-toggle" type="button">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z"/></svg>
+    </button>
+    <button class="btn-ghost btn-icon" id="dir-toggle" type="button">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11l-3-3M13.5 11h-11l3 3"/></svg>
+    </button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-title">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4.5V12a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H8L6.5 3h-4a1 1 0 0 0-1 1.5z"/></svg>
+        <span id="sidebar-title"></span>
+      </span>
+      <span class="muted" id="feature-total"></span>
+    </div>
+    <nav class="sidebar-scroll" id="sidebar-nav"><ul class="tree" id="tree"></ul></nav>
+    <a class="progress-card" id="progress" href="#">
+      <span class="row"><span class="eyebrow" id="progress-label"></span><span class="value" id="progress-value"></span><span class="chev flip-rtl" aria-hidden="true">›</span></span>
+      <span class="progress-bar" aria-hidden="true"><span id="progress-bar"></span></span>
+    </a>
+  </aside>
+  <div class="drawer-backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <main class="sheet" id="main">
+    <nav class="crumb" id="crumb"></nav>
+    <header class="lesson-head">
+      <div class="lesson-title">
+        <h1 id="title"></h1>
+        <p class="lesson-sub" id="subtitle"></p>
+      </div>
+      <div class="lesson-tags" id="tags"></div>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="stage-top">
+        <div class="hud" id="hud"></div>
+        <div class="stage-tools" id="tools" role="group">
+          <button class="btn-ghost" id="replay" type="button">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v3h3"/></svg><span id="replay-label"></span>
+          </button>
+          <button class="btn-ghost" id="pause" type="button" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span id="pause-label"></span>
+          </button>
+        </div>
+      </div>
+      <svg id="iso" role="group"></svg>
+      <div class="req-card" id="req-card" role="note" hidden></div>
+      <div class="atlas-view" id="view" hidden></div>
+      <div class="node-pop" id="popover" role="dialog" hidden></div>
+      <div class="stage-legend" id="legend"></div>
+    </section>
+
+    <section class="panel recap-panel" id="recap-panel" aria-labelledby="recap-title" hidden>
+      <span class="eyebrow" id="recap-title"></span>
+      <div class="recap-scroll"><table class="recap-table" id="recap-table"></table></div>
+    </section>
+
+    <section class="timeline-card" aria-labelledby="tl-title">
+      <div class="flow-tabs" id="flow-tabs" role="tablist" hidden></div>
+      <div class="timeline-head">
+        <span class="eyebrow" id="tl-title"></span>
+        <span class="muted" id="tl-count"></span>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </main>
+
+  <aside class="guide" id="guide">
+    <section class="guide-card" id="guide-card">
+      <div class="step-head">
+        <span class="eyebrow" id="step-count"></span>
+        <span class="badge" id="step-badge"></span>
+      </div>
+      <h2 class="step-title" id="step-title"></h2>
+      <div class="step-body" id="step-body"></div>
+      <div class="step-section" id="changes-section" hidden>
+        <span class="eyebrow" id="changes-title"></span>
+        <ul class="changes" id="changes"></ul>
+      </div>
+      <div class="step-section" id="rules-section" hidden>
+        <span class="eyebrow" id="rules-title"></span>
+        <ul class="rules" id="rules"></ul>
+      </div>
+      <div class="step-section" id="evidence-section" hidden>
+        <span class="eyebrow" id="evidence-title"></span>
+        <div class="ev-list" id="step-evidence"></div>
+      </div>
+      <div class="step-section" id="findings-section" hidden>
+        <span class="eyebrow" id="findings-title"></span>
+        <div class="step-section" id="finding-cards"></div>
+      </div>
+      <div class="step-section" id="entities-section" hidden>
+        <span class="eyebrow" id="entities-title"></span>
+        <ul class="entity-index" id="entity-index"></ul>
+      </div>
+      <div class="callout callout-violet" id="callout" hidden>
+        <span class="callout-icon" aria-hidden="true">✦</span>
+        <div><div class="callout-label" id="callout-label"></div><p id="callout-text"></p></div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-ghost" id="prev" type="button"><span class="flip-rtl btn-arrow" aria-hidden="true">←</span><span class="btn-label" id="prev-label"></span></button>
+        <button class="btn-pop is-wide" id="next" type="button"><span class="btn-label" id="next-label"></span><span class="flip-rtl btn-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="key-hints" id="key-hints"></div>
+    </section>
+    <section class="learn-card" id="learn-card" aria-labelledby="learn-title">
+      <div class="row-between"><span class="eyebrow" id="learn-title"></span><span class="muted" id="learn-count"></span></div>
+      <ul class="checklist" id="goals"></ul>
+    </section>
+  </aside>
+</div>
+
+<div class="visually-hidden" id="announce" aria-live="polite" aria-atomic="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span><span id="toast-text"></span></div>
+
+<script type="application/json" id="atlas-data">__ATLAS_DATA__</script>
+<script>
+/*__ISO_KIT_JS__*/
+</script>
+<script>
+/*__ATLAS_APP_JS__*/
+</script>
+</body>
+</html>

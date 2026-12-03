@@ -1,0 +1,18 @@
+// Values that collide with Object.prototype member names. None of them is a
+// color, a scale step or an easing, and the scan must not crash on them.
+:root {
+  --x: constructor;
+  --brand: __proto__;
+  --bg: theme('colors.constructor');
+}
+
+$y: __proto__;
+$z: constructor;
+
+.card {
+  color: constructor;
+  background: __proto__;
+  border-color: hasOwnProperty;
+  transition: all 200ms constructor;
+  margin-left: 4px;
+}

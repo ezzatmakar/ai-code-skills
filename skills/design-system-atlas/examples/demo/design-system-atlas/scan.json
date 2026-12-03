@@ -1,0 +1,2875 @@
+{
+  "components": [
+    {
+      "copies": 0,
+      "evidence": [
+        "components/Badge.tsx:8"
+      ],
+      "file": "components/Badge.tsx",
+      "hardCoded": 0,
+      "hasFocus": false,
+      "id": "badge",
+      "kind": "badge",
+      "line": 8,
+      "name": "Badge",
+      "source": "file",
+      "states": [],
+      "tokenized": 11,
+      "usageEvidence": [
+        "app/page.tsx:15",
+        "app/page.tsx:19",
+        "app/page.tsx:25"
+      ],
+      "usages": 3,
+      "variants": [
+        "tone:neutral",
+        "tone:success",
+        "tone:warning"
+      ]
+    },
+    {
+      "copies": 0,
+      "evidence": [
+        "components/Button.tsx:24"
+      ],
+      "file": "components/Button.tsx",
+      "hardCoded": 0,
+      "hasFocus": true,
+      "id": "button",
+      "kind": "button",
+      "line": 24,
+      "name": "Button",
+      "source": "file",
+      "states": [
+        "hover",
+        "focus",
+        "disabled"
+      ],
+      "tokenized": 19,
+      "usageEvidence": [
+        "app/page.tsx:16",
+        "app/page.tsx:20",
+        "app/page.tsx:26"
+      ],
+      "usages": 3,
+      "variants": [
+        "size:md",
+        "size:sm",
+        "variant:ghost",
+        "variant:primary",
+        "variant:secondary"
+      ]
+    },
+    {
+      "copies": 0,
+      "evidence": [
+        "components/Card.tsx:6"
+      ],
+      "file": "components/Card.tsx",
+      "hardCoded": 0,
+      "hasFocus": false,
+      "id": "card",
+      "kind": "card",
+      "line": 6,
+      "name": "Card",
+      "source": "file",
+      "states": [
+        "hover"
+      ],
+      "tokenized": 13,
+      "usageEvidence": [
+        "app/checkout/page.tsx:10",
+        "app/page.tsx:14",
+        "app/page.tsx:18",
+        "app/page.tsx:24"
+      ],
+      "usages": 4,
+      "variants": []
+    },
+    {
+      "classes": "bg-gray-900 font-medium px-4 py-2 rounded-md text-sm text-white",
+      "copies": 2,
+      "evidence": [
+        "app/checkout/page.tsx:17",
+        "app/page.tsx:34"
+      ],
+      "file": "app/checkout/page.tsx",
+      "hardCoded": 0,
+      "hasFocus": false,
+      "id": "copy-button",
+      "kind": "button",
+      "line": 17,
+      "name": "<button> copy-paste",
+      "source": "copy-paste",
+      "states": [],
+      "tokenized": 0,
+      "usageEvidence": [],
+      "usages": 2,
+      "variants": []
+    },
+    {
+      "copies": 0,
+      "evidence": [
+        "styles/legacy.css:18",
+        "styles/legacy.css:29",
+        "styles/legacy.css:33"
+      ],
+      "file": "styles/legacy.css",
+      "hardCoded": 0,
+      "hasFocus": false,
+      "id": "css-btn",
+      "kind": "button",
+      "line": 18,
+      "name": ".btn-legacy, .btn-legacy-outline",
+      "selectors": [
+        "btn-legacy",
+        "btn-legacy-outline"
+      ],
+      "source": "selector",
+      "states": [
+        "hover"
+      ],
+      "tokenized": 0,
+      "usageEvidence": [],
+      "usages": 0,
+      "variants": [
+        "btn-legacy",
+        "btn-legacy-outline"
+      ]
+    },
+    {
+      "copies": 0,
+      "evidence": [
+        "components/Navbar.tsx:9"
+      ],
+      "file": "components/Navbar.tsx",
+      "hardCoded": 0,
+      "hasFocus": true,
+      "id": "navbar",
+      "kind": "nav",
+      "line": 9,
+      "name": "Navbar",
+      "source": "file",
+      "states": [
+        "hover",
+        "focus"
+      ],
+      "tokenized": 14,
+      "usageEvidence": [
+        "app/layout.tsx:11"
+      ],
+      "usages": 1,
+      "variants": []
+    },
+    {
+      "copies": 0,
+      "evidence": [
+        "components/PromoBanner.tsx:3"
+      ],
+      "file": "components/PromoBanner.tsx",
+      "hardCoded": 8,
+      "hasFocus": false,
+      "id": "promo-banner",
+      "kind": "other",
+      "line": 3,
+      "name": "PromoBanner",
+      "source": "file",
+      "states": [],
+      "tokenized": 7,
+      "usageEvidence": [
+        "app/page.tsx:9"
+      ],
+      "usages": 1,
+      "variants": []
+    }
+  ],
+  "dark": {
+    "classes": 0,
+    "declared": 6
+  },
+  "declared": [
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 28,
+      "mode": "dark",
+      "name": "--brand",
+      "normalized": "#3b82f6",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#3b82f6"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 11,
+      "mode": "light",
+      "name": "--brand",
+      "normalized": "#2563eb",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#2563eb"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 12,
+      "mode": "light",
+      "name": "--brand-ink",
+      "normalized": "#ffffff",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#ffffff"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 24,
+      "mode": "dark",
+      "name": "--card",
+      "normalized": "#111827",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#111827"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 7,
+      "mode": "light",
+      "name": "--card",
+      "normalized": "#f9fafb",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#f9fafb"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 15,
+      "mode": "light",
+      "name": "--danger",
+      "normalized": "#dc2626",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#dc2626"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 25,
+      "mode": "dark",
+      "name": "--ink",
+      "normalized": "#f9fafb",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#f9fafb"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 8,
+      "mode": "light",
+      "name": "--ink",
+      "normalized": "#111827",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#111827"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 27,
+      "mode": "dark",
+      "name": "--line",
+      "normalized": "#1f2937",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#1f2937"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 10,
+      "mode": "light",
+      "name": "--line",
+      "normalized": "#e5e7eb",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#e5e7eb"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 26,
+      "mode": "dark",
+      "name": "--muted",
+      "normalized": "#9ca3af",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#9ca3af"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 9,
+      "mode": "light",
+      "name": "--muted",
+      "normalized": "#6b7280",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#6b7280"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 23,
+      "mode": "dark",
+      "name": "--paper",
+      "normalized": "#0b1120",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#0b1120"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 6,
+      "mode": "light",
+      "name": "--paper",
+      "normalized": "#ffffff",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#ffffff"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 13,
+      "mode": "light",
+      "name": "--success",
+      "normalized": "#16a34a",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#16a34a"
+    },
+    {
+      "category": "color",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 14,
+      "mode": "light",
+      "name": "--warning",
+      "normalized": "#d97706",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "#d97706"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 9,
+      "mode": "light",
+      "name": "tw.colors.brand-50",
+      "normalized": "#eff6ff",
+      "palette": null,
+      "ref": null,
+      "source": "tailwind",
+      "value": "#eff6ff"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 10,
+      "mode": "light",
+      "name": "tw.colors.brand-600",
+      "normalized": "#2563eb",
+      "palette": null,
+      "ref": null,
+      "source": "tailwind",
+      "value": "#2563eb"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 11,
+      "mode": "light",
+      "name": "tw.colors.brand-700",
+      "normalized": "#1d4ed8",
+      "palette": null,
+      "ref": null,
+      "source": "tailwind",
+      "value": "#1d4ed8"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 14,
+      "mode": "light",
+      "name": "tw.colors.card",
+      "normalized": "#f9fafb",
+      "palette": null,
+      "ref": "--card",
+      "source": "tailwind",
+      "value": "var(--card)"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 15,
+      "mode": "light",
+      "name": "tw.colors.ink",
+      "normalized": "#111827",
+      "palette": null,
+      "ref": "--ink",
+      "source": "tailwind",
+      "value": "var(--ink)"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 17,
+      "mode": "light",
+      "name": "tw.colors.line",
+      "normalized": "#e5e7eb",
+      "palette": null,
+      "ref": "--line",
+      "source": "tailwind",
+      "value": "var(--line)"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 16,
+      "mode": "light",
+      "name": "tw.colors.muted",
+      "normalized": "#6b7280",
+      "palette": null,
+      "ref": "--muted",
+      "source": "tailwind",
+      "value": "var(--muted)"
+    },
+    {
+      "category": "color",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 13,
+      "mode": "light",
+      "name": "tw.colors.paper",
+      "normalized": "#ffffff",
+      "palette": null,
+      "ref": "--paper",
+      "source": "tailwind",
+      "value": "var(--paper)"
+    },
+    {
+      "category": "fontFamily",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 17,
+      "mode": "light",
+      "name": "--font-sans",
+      "normalized": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "\"Inter\", ui-sans-serif, system-ui, sans-serif"
+    },
+    {
+      "category": "fontFamily",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 23,
+      "mode": "light",
+      "name": "tw.fontFamily.sans",
+      "normalized": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "palette": null,
+      "ref": null,
+      "source": "tailwind",
+      "value": "Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    {
+      "category": "radius",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 16,
+      "mode": "light",
+      "name": "--radius",
+      "normalized": "8px",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "8px"
+    },
+    {
+      "category": "radius",
+      "file": "tailwind.config.js",
+      "label": null,
+      "line": 20,
+      "mode": "light",
+      "name": "tw.borderRadius.card",
+      "normalized": "12px",
+      "palette": null,
+      "ref": null,
+      "source": "tailwind",
+      "value": "12px"
+    },
+    {
+      "category": "shadow",
+      "file": "app/globals.css",
+      "label": null,
+      "line": 18,
+      "mode": "light",
+      "name": "--shadow-card",
+      "normalized": "0px 1px 3px #11182714, 0px 1px 2px #1118270a",
+      "palette": null,
+      "ref": null,
+      "source": "css",
+      "value": "0 1px 3px rgba(17, 24, 39, 0.08), 0 1px 2px rgba(17, 24, 39, 0.04)"
+    }
+  ],
+  "errors": [],
+  "fileCount": 13,
+  "focus": {
+    "evidence": [],
+    "global": false
+  },
+  "pairs": [
+    {
+      "bg": "#111827",
+      "bgToken": null,
+      "classes": "text-white bg-gray-900",
+      "fg": "#ffffff",
+      "fgToken": null,
+      "file": "app/checkout/page.tsx",
+      "large": false,
+      "line": 17,
+      "mode": "light",
+      "selector": "<button class>",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#0b1120",
+      "bgToken": "--paper",
+      "fg": "#f9fafb",
+      "fgToken": "--ink",
+      "file": "app/globals.css",
+      "large": false,
+      "line": 33,
+      "mode": "dark",
+      "selector": "body",
+      "source": "css"
+    },
+    {
+      "bg": "#ffffff",
+      "bgToken": "--paper",
+      "fg": "#111827",
+      "fgToken": "--ink",
+      "file": "app/globals.css",
+      "large": false,
+      "line": 33,
+      "mode": "light",
+      "selector": "body",
+      "source": "css"
+    },
+    {
+      "bg": "#111827",
+      "bgToken": "--card",
+      "fg": "#f9fafb",
+      "fgToken": "--ink",
+      "file": "app/globals.css",
+      "large": false,
+      "line": 57,
+      "mode": "dark",
+      "selector": ".surface",
+      "source": "css"
+    },
+    {
+      "bg": "#f9fafb",
+      "bgToken": "--card",
+      "fg": "#111827",
+      "fgToken": "--ink",
+      "file": "app/globals.css",
+      "large": false,
+      "line": 57,
+      "mode": "light",
+      "selector": ".surface",
+      "source": "css"
+    },
+    {
+      "bg": "#0b1120",
+      "bgToken": "--paper",
+      "classes": "text-ink bg-paper",
+      "fg": "#f9fafb",
+      "fgToken": "--ink",
+      "file": "app/layout.tsx",
+      "large": false,
+      "line": 10,
+      "mode": "dark",
+      "selector": "<body class>",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#ffffff",
+      "bgToken": "--paper",
+      "classes": "text-ink bg-paper",
+      "fg": "#111827",
+      "fgToken": "--ink",
+      "file": "app/layout.tsx",
+      "large": false,
+      "line": 10,
+      "mode": "light",
+      "selector": "<body class>",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#111827",
+      "bgToken": null,
+      "classes": "text-white bg-gray-900",
+      "fg": "#ffffff",
+      "fgToken": null,
+      "file": "app/page.tsx",
+      "large": false,
+      "line": 34,
+      "mode": "light",
+      "selector": "<button class>",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#f3f4f6",
+      "bgToken": null,
+      "classes": "text-gray-700 bg-gray-100",
+      "fg": "#374151",
+      "fgToken": null,
+      "file": "components/Badge.tsx",
+      "large": false,
+      "line": 13,
+      "mode": "light",
+      "selector": "<span class>",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#dcfce7",
+      "bgToken": null,
+      "classes": "text-green-800 bg-green-100",
+      "fg": "#166534",
+      "fgToken": null,
+      "file": "components/Badge.tsx",
+      "large": false,
+      "line": 14,
+      "mode": "light",
+      "selector": "<span class>",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#fef3c7",
+      "bgToken": null,
+      "classes": "text-amber-800 bg-amber-100",
+      "fg": "#92400e",
+      "fgToken": null,
+      "file": "components/Badge.tsx",
+      "large": false,
+      "line": 15,
+      "mode": "light",
+      "selector": "<span class>",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#2563eb",
+      "bgToken": null,
+      "classes": "text-white bg-brand-600",
+      "fg": "#ffffff",
+      "fgToken": null,
+      "file": "components/Button.tsx",
+      "large": false,
+      "line": 9,
+      "mode": "light",
+      "selector": "class list",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#ffffff",
+      "bgToken": null,
+      "classes": "text-gray-900 bg-white",
+      "fg": "#111827",
+      "fgToken": null,
+      "file": "components/Button.tsx",
+      "large": false,
+      "line": 10,
+      "mode": "light",
+      "selector": "class list",
+      "source": "tailwind"
+    },
+    {
+      "bg": "#fff4e5",
+      "bgToken": null,
+      "fg": "#6b7280",
+      "fgToken": null,
+      "file": "components/PromoBanner.tsx",
+      "large": false,
+      "line": 13,
+      "mode": "light",
+      "selector": "<button style>",
+      "source": "css"
+    },
+    {
+      "bg": "#2e67e0",
+      "bgToken": null,
+      "fg": "#ffffff",
+      "fgToken": null,
+      "file": "styles/legacy.css",
+      "large": false,
+      "line": 5,
+      "mode": "light",
+      "selector": ".legacy-header",
+      "source": "css"
+    },
+    {
+      "bg": "#f3f4f6",
+      "bgToken": null,
+      "fg": "#9ca3af",
+      "fgToken": null,
+      "file": "styles/legacy.css",
+      "large": false,
+      "line": 11,
+      "mode": "light",
+      "selector": ".legacy-note",
+      "source": "css"
+    },
+    {
+      "bg": "#2e67e0",
+      "bgToken": null,
+      "fg": "#ffffff",
+      "fgToken": null,
+      "file": "styles/legacy.css",
+      "large": false,
+      "line": 21,
+      "mode": "light",
+      "selector": ".btn-legacy",
+      "source": "css"
+    }
+  ],
+  "root": ".",
+  "rtl": {
+    "evidence": [
+      {
+        "file": "components/PromoBanner.tsx",
+        "kind": "physical",
+        "line": 5,
+        "value": "pl-6"
+      },
+      {
+        "file": "components/PromoBanner.tsx",
+        "kind": "physical",
+        "line": 5,
+        "value": "pr-4"
+      },
+      {
+        "file": "components/PromoBanner.tsx",
+        "kind": "physical",
+        "line": 7,
+        "value": "ml-4"
+      },
+      {
+        "file": "components/PromoBanner.tsx",
+        "kind": "physical",
+        "line": 12,
+        "value": "ml-auto"
+      },
+      {
+        "file": "components/PromoBanner.tsx",
+        "kind": "physical",
+        "line": 12,
+        "value": "pl-3"
+      },
+      {
+        "file": "components/PromoBanner.tsx",
+        "kind": "physical",
+        "line": 12,
+        "value": "text-left"
+      },
+      {
+        "file": "styles/legacy.css",
+        "kind": "physical",
+        "line": 7,
+        "value": "margin-left: 13px"
+      },
+      {
+        "file": "styles/legacy.css",
+        "kind": "physical",
+        "line": 40,
+        "value": "float: right"
+      },
+      {
+        "file": "styles/legacy.css",
+        "kind": "physical",
+        "line": 41,
+        "value": "text-align: right"
+      },
+      {
+        "file": "components/Navbar.tsx",
+        "kind": "logical",
+        "line": 15,
+        "value": "ms-8"
+      },
+      {
+        "file": "components/Navbar.tsx",
+        "kind": "logical",
+        "line": 18,
+        "value": "ps-1"
+      }
+    ],
+    "logical": 2,
+    "physical": 9,
+    "score": 18
+  },
+  "skipped": {
+    "binary": 0,
+    "large": 0,
+    "largeFiles": []
+  },
+  "stack": {
+    "files": {
+      "packageJson": "package.json",
+      "tailwindConfig": "tailwind.config.js"
+    },
+    "frameworks": [
+      "next",
+      "react",
+      "tailwind"
+    ],
+    "name": "acme-shop",
+    "summary": "Next.js · Tailwind v3",
+    "tailwind": {
+      "config": "tailwind.config.js",
+      "version": 3
+    }
+  },
+  "suspicious": [],
+  "tool": "design-system-atlas",
+  "unresolvedRefs": 0,
+  "values": {
+    "border": [
+      {
+        "count": 6,
+        "declaredAs": [],
+        "normalized": "1px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 58,
+            "property": "border-width",
+            "tokenized": false
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 33,
+            "property": "border",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 10,
+            "property": "border",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 8,
+            "property": "border",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 11,
+            "property": "border-b",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 34,
+            "property": "border-width",
+            "tokenized": false
+          }
+        ],
+        "token": "tw.default.DEFAULT",
+        "tokenized": false,
+        "tokenizedCount": 4,
+        "value": "1px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "2px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 72,
+            "property": "border-bottom-width",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "2px"
+      }
+    ],
+    "breakpoint": [
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "1024px",
+        "occurrences": [
+          {
+            "file": "app/page.tsx",
+            "line": 13,
+            "property": "lg:",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.screen-lg",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "1024px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "640px",
+        "occurrences": [
+          {
+            "file": "app/page.tsx",
+            "line": 13,
+            "property": "sm:",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.screen-sm",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "640px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "768px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 75,
+            "property": "min-width",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "768px"
+      }
+    ],
+    "color": [
+      {
+        "count": 9,
+        "declaredAs": [
+          "--ink",
+          "tw.colors.ink"
+        ],
+        "normalized": "#111827",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 17,
+            "property": "bg-gray-900",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 33,
+            "property": "color",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 57,
+            "property": "color",
+            "tokenized": true
+          },
+          {
+            "file": "app/layout.tsx",
+            "line": 10,
+            "property": "text-ink",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 10,
+            "property": "text-ink",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 34,
+            "property": "bg-gray-900",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 10,
+            "property": "text-gray-900",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 9,
+            "property": "text-ink",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 18,
+            "property": "hover:text-ink",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 2,
+          "border": 0,
+          "other": 1,
+          "text": 6
+        },
+        "token": "--ink",
+        "tokenized": true,
+        "tokenizedCount": 9,
+        "value": "#111827"
+      },
+      {
+        "count": 9,
+        "declaredAs": [
+          "--brand-ink",
+          "--paper",
+          "tw.colors.paper"
+        ],
+        "normalized": "#ffffff",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 17,
+            "property": "text-white",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 32,
+            "property": "background",
+            "tokenized": true
+          },
+          {
+            "file": "app/layout.tsx",
+            "line": 10,
+            "property": "bg-paper",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 34,
+            "property": "text-white",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 9,
+            "property": "text-white",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 10,
+            "property": "bg-white",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 11,
+            "property": "bg-paper",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 5,
+            "property": "color",
+            "tokenized": false
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 21,
+            "property": "color",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 4,
+          "border": 0,
+          "other": 0,
+          "text": 5
+        },
+        "token": "tw.default.white",
+        "tokenized": false,
+        "tokenizedCount": 7,
+        "value": "#ffffff"
+      },
+      {
+        "count": 8,
+        "declaredAs": [
+          "--brand",
+          "tw.colors.brand-600"
+        ],
+        "normalized": "#2563eb",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 65,
+            "property": "color",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 66,
+            "property": "text-decoration-color",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 71,
+            "property": "color",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 72,
+            "property": "border-bottom-color",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 5,
+            "property": "focus-visible:ring-brand-600",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 9,
+            "property": "bg-brand-600",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 11,
+            "property": "text-brand-600",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 12,
+            "property": "text-brand-600",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 1,
+          "border": 2,
+          "other": 0,
+          "text": 5
+        },
+        "token": "--brand",
+        "tokenized": true,
+        "tokenizedCount": 8,
+        "value": "#2563eb"
+      },
+      {
+        "count": 5,
+        "declaredAs": [],
+        "normalized": "#2e67e0",
+        "occurrences": [
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 7,
+            "property": "text-[#2e67e0]",
+            "tokenized": false
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 4,
+            "property": "background-color",
+            "tokenized": false
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 20,
+            "property": "background",
+            "tokenized": false
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 34,
+            "property": "border-color",
+            "tokenized": false
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 35,
+            "property": "color",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 2,
+          "border": 1,
+          "other": 0,
+          "text": 2
+        },
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "#2e67e0"
+      },
+      {
+        "count": 5,
+        "declaredAs": [
+          "--line",
+          "tw.colors.line"
+        ],
+        "normalized": "#e5e7eb",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 58,
+            "property": "border-color",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 33,
+            "property": "border-line",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 10,
+            "property": "border-line",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 8,
+            "property": "border-line",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 11,
+            "property": "border-line",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 5,
+          "other": 0,
+          "text": 0
+        },
+        "token": "--line",
+        "tokenized": true,
+        "tokenizedCount": 5,
+        "value": "#e5e7eb"
+      },
+      {
+        "count": 4,
+        "declaredAs": [
+          "--muted",
+          "tw.colors.muted"
+        ],
+        "normalized": "#6b7280",
+        "occurrences": [
+          {
+            "file": "app/page.tsx",
+            "line": 11,
+            "property": "text-muted",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 10,
+            "property": "text-muted",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 18,
+            "property": "text-muted",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 13,
+            "property": "color",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 0,
+          "text": 4
+        },
+        "token": "--muted",
+        "tokenized": false,
+        "tokenizedCount": 3,
+        "value": "#6b7280"
+      },
+      {
+        "count": 3,
+        "declaredAs": [
+          "--card",
+          "tw.colors.card"
+        ],
+        "normalized": "#f9fafb",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 56,
+            "property": "background",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 10,
+            "property": "hover:bg-gray-50",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 8,
+            "property": "bg-card",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 2,
+          "border": 0,
+          "other": 1,
+          "text": 0
+        },
+        "token": "--card",
+        "tokenized": true,
+        "tokenizedCount": 3,
+        "value": "#f9fafb"
+      },
+      {
+        "count": 2,
+        "declaredAs": [
+          "tw.colors.brand-700"
+        ],
+        "normalized": "#1d4ed8",
+        "occurrences": [
+          {
+            "file": "components/Button.tsx",
+            "line": 9,
+            "property": "hover:bg-brand-700",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 30,
+            "property": "background",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 1,
+          "border": 0,
+          "other": 1,
+          "text": 0
+        },
+        "token": "tw.colors.brand-700",
+        "tokenized": false,
+        "tokenizedCount": 1,
+        "value": "#1d4ed8"
+      },
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "#f3f4f6",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 13,
+            "property": "bg-gray-100",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 12,
+            "property": "background",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 2,
+          "border": 0,
+          "other": 0,
+          "text": 0
+        },
+        "token": "tw.default.gray-100",
+        "tokenized": false,
+        "tokenizedCount": 1,
+        "value": "#f3f4f6"
+      },
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "#fff4e5",
+        "occurrences": [
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 5,
+            "property": "bg-[#fff4e5]",
+            "tokenized": false
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 13,
+            "property": "background-color",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 2,
+          "border": 0,
+          "other": 0,
+          "text": 0
+        },
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "#fff4e5"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "#166534",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 14,
+            "property": "text-green-800",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 0,
+          "text": 1
+        },
+        "token": "tw.default.green-800",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "#166534"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "#374151",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 13,
+            "property": "text-gray-700",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 0,
+          "text": 1
+        },
+        "token": "tw.default.gray-700",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "#374151"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "#92400e",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 15,
+            "property": "text-amber-800",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 0,
+          "text": 1
+        },
+        "token": "tw.default.amber-800",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "#92400e"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "#9ca3af",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 11,
+            "property": "color",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 0,
+          "text": 1
+        },
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "#9ca3af"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "#b45309",
+        "occurrences": [
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 6,
+            "property": "text-[#b45309]",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 0,
+          "text": 1
+        },
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "#b45309"
+      },
+      {
+        "count": 1,
+        "declaredAs": [
+          "--danger"
+        ],
+        "normalized": "#dc2626",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 43,
+            "property": "color",
+            "tokenized": false
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 0,
+          "text": 1
+        },
+        "token": "--danger",
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "#dc2626"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "#dcfce7",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 14,
+            "property": "bg-green-100",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 1,
+          "border": 0,
+          "other": 0,
+          "text": 0
+        },
+        "token": "tw.default.green-100",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "#dcfce7"
+      },
+      {
+        "count": 1,
+        "declaredAs": [
+          "tw.colors.brand-50"
+        ],
+        "normalized": "#eff6ff",
+        "occurrences": [
+          {
+            "file": "components/Button.tsx",
+            "line": 11,
+            "property": "hover:bg-brand-50",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 0,
+          "border": 0,
+          "other": 1,
+          "text": 0
+        },
+        "token": "tw.colors.brand-50",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "#eff6ff"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "#fef3c7",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 15,
+            "property": "bg-amber-100",
+            "tokenized": true
+          }
+        ],
+        "roles": {
+          "bg": 1,
+          "border": 0,
+          "other": 0,
+          "text": 0
+        },
+        "token": "tw.default.amber-100",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "#fef3c7"
+      }
+    ],
+    "duration": [
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "150ms",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 67,
+            "property": "transition-duration",
+            "tokenized": false
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 5,
+            "property": "duration-150",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.150",
+        "tokenized": false,
+        "tokenizedCount": 1,
+        "value": "150ms"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "180ms",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 26,
+            "property": "transition-duration",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "180ms"
+      }
+    ],
+    "easing": [
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "ease-in-out",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 26,
+            "property": "transition-timing-function",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "ease-in-out"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "ease-out",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 67,
+            "property": "transition-timing-function",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "ease-out"
+      }
+    ],
+    "fontFamily": [
+      {
+        "count": 1,
+        "declaredAs": [
+          "--font-sans",
+          "tw.fontFamily.sans"
+        ],
+        "normalized": "Inter, ui-sans-serif, system-ui, sans-serif",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 34,
+            "property": "font-family",
+            "tokenized": true
+          }
+        ],
+        "token": "--font-sans",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "\"Inter\", ui-sans-serif, system-ui, sans-serif"
+      }
+    ],
+    "fontSize": [
+      {
+        "count": 8,
+        "declaredAs": [],
+        "normalized": "14px",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 17,
+            "property": "text-sm",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 33,
+            "property": "text-sm",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 34,
+            "property": "text-sm",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 15,
+            "property": "text-sm",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 10,
+            "property": "text-sm",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 18,
+            "property": "text-sm",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 12,
+            "property": "text-sm",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 13,
+            "property": "font-size",
+            "tokenized": false
+          }
+        ],
+        "token": "tw.default.text-sm",
+        "tokenized": false,
+        "tokenizedCount": 7,
+        "value": "14px"
+      },
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "12px",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 12,
+            "property": "text-xs",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 14,
+            "property": "text-xs",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.text-xs",
+        "tokenized": true,
+        "tokenizedCount": 2,
+        "value": "12px"
+      },
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "15px",
+        "occurrences": [
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 6,
+            "property": "text-[15px]",
+            "tokenized": false
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 24,
+            "property": "font-size",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "15px"
+      },
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "18px",
+        "occurrences": [
+          {
+            "file": "components/Card.tsx",
+            "line": 9,
+            "property": "text-lg",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 12,
+            "property": "text-lg",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.text-lg",
+        "tokenized": true,
+        "tokenizedCount": 2,
+        "value": "18px"
+      },
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "30px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 40,
+            "property": "font-size",
+            "tokenized": false
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 10,
+            "property": "text-3xl",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.text-3xl",
+        "tokenized": false,
+        "tokenizedCount": 1,
+        "value": "30px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "13px",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 42,
+            "property": "font-size",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "13px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "16px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 35,
+            "property": "font-size",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "24px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 46,
+            "property": "font-size",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "24px"
+      }
+    ],
+    "fontWeight": [
+      {
+        "count": 3,
+        "declaredAs": [],
+        "normalized": "500",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 17,
+            "property": "font-medium",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 34,
+            "property": "font-medium",
+            "tokenized": true
+          },
+          {
+            "file": "components/Badge.tsx",
+            "line": 12,
+            "property": "font-medium",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.medium",
+        "tokenized": true,
+        "tokenizedCount": 3,
+        "value": "500"
+      },
+      {
+        "count": 3,
+        "declaredAs": [],
+        "normalized": "600",
+        "occurrences": [
+          {
+            "file": "components/Button.tsx",
+            "line": 5,
+            "property": "font-semibold",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 9,
+            "property": "font-semibold",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 25,
+            "property": "font-weight",
+            "tokenized": false
+          }
+        ],
+        "token": "tw.default.semibold",
+        "tokenized": false,
+        "tokenizedCount": 2,
+        "value": "600"
+      },
+      {
+        "count": 3,
+        "declaredAs": [],
+        "normalized": "700",
+        "occurrences": [
+          {
+            "file": "app/page.tsx",
+            "line": 10,
+            "property": "font-bold",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 12,
+            "property": "font-bold",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 6,
+            "property": "font-bold",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.bold",
+        "tokenized": true,
+        "tokenizedCount": 3,
+        "value": "700"
+      }
+    ],
+    "letterSpacing": [
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "-0.025em",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 42,
+            "property": "letter-spacing",
+            "tokenized": false
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 10,
+            "property": "tracking-tight",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.tight",
+        "tokenized": false,
+        "tokenizedCount": 1,
+        "value": "-0.025em"
+      }
+    ],
+    "lineHeight": [
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "1.2",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 41,
+            "property": "line-height",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "1.2"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "1.25",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 47,
+            "property": "line-height",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "1.25"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "1.5",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 36,
+            "property": "line-height",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "1.5"
+      }
+    ],
+    "radius": [
+      {
+        "count": 4,
+        "declaredAs": [],
+        "normalized": "6px",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 17,
+            "property": "rounded-md",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 33,
+            "property": "rounded-md",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 34,
+            "property": "rounded-md",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 23,
+            "property": "border-radius",
+            "tokenized": false
+          }
+        ],
+        "token": "tw.default.rounded-md",
+        "tokenized": false,
+        "tokenizedCount": 3,
+        "value": "6px"
+      },
+      {
+        "count": 2,
+        "declaredAs": [
+          "--radius"
+        ],
+        "normalized": "8px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 59,
+            "property": "border-radius",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 5,
+            "property": "rounded-lg",
+            "tokenized": true
+          }
+        ],
+        "token": "--radius",
+        "tokenized": true,
+        "tokenizedCount": 2,
+        "value": "8px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "10px",
+        "occurrences": [
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 5,
+            "property": "rounded-[10px]",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "10px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [
+          "tw.borderRadius.card"
+        ],
+        "normalized": "12px",
+        "occurrences": [
+          {
+            "file": "components/Card.tsx",
+            "line": 8,
+            "property": "rounded-card",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.borderRadius.card",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "12px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "7px",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 15,
+            "property": "border-radius",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "7px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "9999px",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 12,
+            "property": "rounded-full",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.rounded-full",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "9999px"
+      }
+    ],
+    "shadow": [
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "0px 1px 2px 0px #0000000d",
+        "occurrences": [
+          {
+            "file": "components/Card.tsx",
+            "line": 8,
+            "property": "shadow-sm",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.shadow-sm",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)"
+      },
+      {
+        "count": 1,
+        "declaredAs": [
+          "--shadow-card"
+        ],
+        "normalized": "0px 1px 3px #11182714, 0px 1px 2px #1118270a",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 60,
+            "property": "box-shadow",
+            "tokenized": true
+          }
+        ],
+        "token": "--shadow-card",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "0 1px 3px rgba(17, 24, 39, 0.08), 0 1px 2px rgba(17, 24, 39, 0.04)"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "0px 4px 6px -1px #0000001a, 0px 2px 4px -2px #0000001a",
+        "occurrences": [
+          {
+            "file": "components/Card.tsx",
+            "line": 8,
+            "property": "hover:shadow-md",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.shadow-md",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 10,
+        "declaredAs": [],
+        "normalized": "16px",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 17,
+            "property": "px-4",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 61,
+            "property": "padding",
+            "tokenized": false
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 16,
+            "property": "mt-4",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 20,
+            "property": "mt-4",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 26,
+            "property": "mt-4",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 34,
+            "property": "px-4",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 15,
+            "property": "px-4",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 11,
+            "property": "py-4",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 5,
+            "property": "pr-4",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 7,
+            "property": "ml-4",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.4",
+        "tokenized": false,
+        "tokenizedCount": 9,
+        "value": "16px"
+      },
+      {
+        "count": 8,
+        "declaredAs": [],
+        "normalized": "24px",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 13,
+            "property": "mt-6",
+            "tokenized": true
+          },
+          {
+            "file": "app/globals.css",
+            "line": 51,
+            "property": "padding",
+            "tokenized": false
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 8,
+            "property": "px-6",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 13,
+            "property": "gap-6",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 8,
+            "property": "p-6",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 11,
+            "property": "px-6",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 15,
+            "property": "gap-6",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 5,
+            "property": "pl-6",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.6",
+        "tokenized": false,
+        "tokenizedCount": 7,
+        "value": "24px"
+      },
+      {
+        "count": 6,
+        "declaredAs": [],
+        "normalized": "12px",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 13,
+            "property": "gap-3",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 32,
+            "property": "gap-3",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 33,
+            "property": "px-3",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 14,
+            "property": "px-3",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 5,
+            "property": "py-3",
+            "tokenized": true
+          },
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 12,
+            "property": "pl-3",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.3",
+        "tokenized": true,
+        "tokenizedCount": 6,
+        "value": "12px"
+      },
+      {
+        "count": 6,
+        "declaredAs": [],
+        "normalized": "8px",
+        "occurrences": [
+          {
+            "file": "app/checkout/page.tsx",
+            "line": 17,
+            "property": "py-2",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 11,
+            "property": "mt-2",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 33,
+            "property": "py-2",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 34,
+            "property": "py-2",
+            "tokenized": true
+          },
+          {
+            "file": "components/Button.tsx",
+            "line": 5,
+            "property": "gap-2",
+            "tokenized": true
+          },
+          {
+            "file": "components/Card.tsx",
+            "line": 10,
+            "property": "mt-2",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.2",
+        "tokenized": true,
+        "tokenizedCount": 6,
+        "value": "8px"
+      },
+      {
+        "count": 5,
+        "declaredAs": [],
+        "normalized": "32px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 52,
+            "property": "margin-bottom",
+            "tokenized": false
+          },
+          {
+            "file": "app/globals.css",
+            "line": 77,
+            "property": "padding",
+            "tokenized": false
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 10,
+            "property": "mt-8",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 13,
+            "property": "mt-8",
+            "tokenized": true
+          },
+          {
+            "file": "components/Navbar.tsx",
+            "line": 15,
+            "property": "ms-8",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.8",
+        "tokenized": false,
+        "tokenizedCount": 3,
+        "value": "32px"
+      },
+      {
+        "count": 3,
+        "declaredAs": [],
+        "normalized": "10px",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 12,
+            "property": "px-2.5",
+            "tokenized": true
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 14,
+            "property": "padding",
+            "tokenized": false
+          },
+          {
+            "file": "styles/legacy.css",
+            "line": 22,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": "tw.default.2.5",
+        "tokenized": false,
+        "tokenizedCount": 1,
+        "value": "10px"
+      },
+      {
+        "count": 2,
+        "declaredAs": [],
+        "normalized": "40px",
+        "occurrences": [
+          {
+            "file": "app/page.tsx",
+            "line": 8,
+            "property": "py-10",
+            "tokenized": true
+          },
+          {
+            "file": "app/page.tsx",
+            "line": 32,
+            "property": "mt-10",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.10",
+        "tokenized": true,
+        "tokenizedCount": 2,
+        "value": "40px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "13px",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 7,
+            "property": "margin-left",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "13px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "14px",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 6,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "14px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "15px",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 14,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "15px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "18px",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 22,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "18px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "22px",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 6,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "22px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "2px",
+        "occurrences": [
+          {
+            "file": "components/Badge.tsx",
+            "line": 12,
+            "property": "py-0.5",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.0.5",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "2px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "48px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 51,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "48px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "4px",
+        "occurrences": [
+          {
+            "file": "components/Navbar.tsx",
+            "line": 18,
+            "property": "ps-1",
+            "tokenized": true
+          }
+        ],
+        "token": "tw.default.1",
+        "tokenized": true,
+        "tokenizedCount": 1,
+        "value": "4px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "64px",
+        "occurrences": [
+          {
+            "file": "app/globals.css",
+            "line": 77,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "64px"
+      },
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "6px",
+        "occurrences": [
+          {
+            "file": "components/PromoBanner.tsx",
+            "line": 13,
+            "property": "padding",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "6px"
+      }
+    ],
+    "zIndex": [
+      {
+        "count": 1,
+        "declaredAs": [],
+        "normalized": "10",
+        "occurrences": [
+          {
+            "file": "styles/legacy.css",
+            "line": 44,
+            "property": "z-index",
+            "tokenized": false
+          }
+        ],
+        "token": null,
+        "tokenized": false,
+        "tokenizedCount": 0,
+        "value": "10"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

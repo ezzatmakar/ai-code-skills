@@ -1,6 +1,6 @@
 # ai-code-skills
 
-A growing collection of **Agent Skills** for **Claude Code**, **Codex**, and **OpenCode**. Review code for **security, performance, and clean code** — pull requests *or* your local changes before you push — **clean up your code comments** to one short, sorted standard, **reword them** into concise, plain, human English, **draw your codebase's architecture** as C4 diagrams with its gaps against published standards, **audit a Next.js codebase's clean-code architecture** (state ownership, server state, component split, feature boundaries) with an ordered refactor roadmap, audit a site's **technical SEO + GEO** (Generative Engine Optimization) for search and AI-assistant visibility, audit **web performance and RUM** against real-user field data (Core Web Vitals p75 from CrUX/PageSpeed Insights), and **delegate a task to another model's CLI** (Codex, OpenCode, Claude Code, Cursor, Gemini, Aider). Most skills write their results to one evidence-based Markdown report with a clear verdict.
+A growing collection of **Agent Skills** for **Claude Code**, **Codex**, and **OpenCode**. Review code for **security, performance, and clean code** — pull requests *or* your local changes before you push — **clean up your code comments** to one short, sorted standard, **reword them** into concise, plain, human English, **draw your codebase's architecture** as C4 diagrams with its gaps against published standards, **audit a Next.js codebase's clean-code architecture** (state ownership, server state, component split, feature boundaries) with an ordered refactor roadmap, audit a site's **technical SEO + GEO** (Generative Engine Optimization) for search and AI-assistant visibility, audit **web performance and RUM** against real-user field data (Core Web Vitals p75 from CrUX/PageSpeed Insights), **extract a project's existing design system** into W3C DTCG tokens with a drift audit and an interactive Design System Atlas, **map and audit a project's business and system logic** as a Logic Atlas of steppable isometric flow diagrams, and **delegate a task to another model's CLI** (Codex, OpenCode, Claude Code, Cursor, Gemini, Aider). Most review and audit skills write their results to one evidence-based Markdown report with a clear verdict; the two atlas skills instead write an output folder that holds an offline, self-contained HTML atlas and a Markdown audit.
 
 Each skill is self-contained. You pick which ones to install.
 
@@ -17,11 +17,20 @@ Each skill is self-contained. You pick which ones to install.
 | **`rephrase-code-comments`** | The **wording** of your code comments, repo-wide, in the paths you name, or only what changed since a branch (`--since origin/main`) | Rewords comments **in place** so they read **concise, direct, plain, human**, measured against the Google developer documentation style guide, Microsoft Writing Style Guide, US Federal Plain Language Guidelines, ASD-STE100 (25-word sentences) and each language's doc-comment grammar (PEP 257 imperative, Javadoc/Go/Rust third person, Go name-first). 18 rule IDs: wordy phrases, filler, hedges, **AI-sounding vocabulary**, "This function is used to…" openers, tutorial voice, passive voice, long sentences, wrong summary mood, time words that rot, non-inclusive terms, shouting, double negatives, misspellings. **Keeps every fact, identifier and number**; never translates; escalates comments that contradict the code. Comments only, preview first |
 | **`code-architecture-drawer`** | A **codebase**, whole repo or one container (`--scope apps/api`), any language | Reverse-engineers the architecture from the import graph and **draws it** as C4 diagrams in GitHub-rendered **Mermaid**: system context, containers (from Docker Compose, IaC and detected external systems), components per container, traced runtime flows, data model and deployment. Measures coupling (Ca/Ce/instability/abstractness), **dependency cycles**, **layer violations**, SDK sprawl, god files and shared databases, then reports **architecture gaps** against ISO 42010, arc42, C4, ISO 25010:2023, Clean Architecture, ADP/SDP/SAP, Twelve-Factor, Well-Architected and ADRs, each with evidence, severity, the standard, a fix and a confidence. Writes one validated **`ARCHITECTURE.md`** (optional standalone HTML). Read-only on source |
 | **`next-js-clean-code`** | A **Next.js / React codebase**, whole repo, one path or one feature (App Router, zustand, TanStack Query, next-intl) | Audits **clean-code architecture**, not a diff: one owner per piece of state, **server data kept in the query cache** (never copied into stores), **`version`/`migrate` that actually run**, slice selectors, hydration gating and `skipHydration`, key factories, the client data path (no server modules reaching the browser), error paths that reach the UI, server-computed totals, **container vs dumb leaves**, config-driven wizard steps, feature folders and barrels, i18n keys and choice-group a11y. **Project rules (CLAUDE.md/AGENTS.md/lint) win** over its generic rules. A stdlib scanner finds candidates; every finding is read and cited `path:line` with severity, confidence and a fix. Writes one validated **`CLEAN_CODE_AUDIT.md`** with a scorecard, per-feature conformance and an **ordered refactor roadmap** of small PRs with acceptance criteria. Read-only on source |
+| **`design-system-atlas`** | A **project's existing design system**, any stack (Next.js/React/Vue/Svelte, Tailwind v3 and v4, CSS/SCSS/Less, CSS-in-JS, Laravel Blade, Filament, WordPress classic/block/headless, Flutter) | Finds every raw color, type, spacing, radius, shadow, motion and breakpoint value with its `file:line`, merges near-duplicates (CIEDE2000), infers a semantic layer and writes **W3C DTCG** `tokens.json` plus `tokens.css` with dark values. Audits **drift**: near-duplicates, **WCAG contrast failures**, hard-coded values, off-scale spacing, one-off components, missing focus styles, dark-mode gaps and **RTL readiness**. Renders one offline, interactive **Design System Atlas** (`atlas.html`) with a health HUD (tokens, hard-coded, near-dupes, contrast fails, coverage). Three modes: **`discover`** (default; writes only `./design-system-atlas/`), **`codify`** (emits the tokens as CSS, a Tailwind preset, a `theme.json` fragment, Filament colors or a Flutter `ThemeExtension`, new files only) and **`restyle`** (re-themes to the Designed-to-Scale look on a new branch, one commit per step, only after you confirm). Zero-dependency Node scripts, no network |
+| **`logic-atlas`** | A project's **business and system logic**, one repo or several as one system (Next.js, Express/Fastify/Hono/Koa/NestJS, GraphQL, Laravel/Filament, WordPress classic and headless, Flutter; any other stack by reading) | A regex mapper lists every route, handler, job, cron, webhook, SDK call, table and state field as **leads** with `file:line`; the agent reads the code, clusters it into **features**, traces each flow hop by hop and audits it (missing server validation, rule drift, races and idempotency, missing transactions, N+1, authorization gaps, silent failures, missing state transitions, timezone/currency bugs). The agent writes **`logic-map.json`**, which `validate-map.mjs` checks against its schema, its cross-references and its evidence, then builds an offline **Logic Atlas** (`atlas.html`) of steppable **isometric flow diagrams** with **findings shown in place** (failed packets, rust notes, finding cards), whole-system Overview, Data, Integrations and Findings views, plus `logic-audit.md` and a Mermaid `overview.mmd`. Read-only on source |
 | **`delegate`** | A **task** you hand to a named model CLI (Codex, OpenCode, Claude Code, Cursor, Gemini, Aider) | Explicit, **headless** delegation — builds the non-interactive command, previews it (`--dry-run`), runs it (**read-only by default**, `edit` on request), captures the result, and summarizes it back; resolves off-PATH `codex`, degrades when a target isn't installed. **Not a router** — you name the target |
 
 More skills will be added over time — `list` always shows what's available.
 
-Most reviews produce **one** Markdown report with evidence, severity, confidence, rationale, recommendations, verification steps, and references. The PR reviewers write `PR_REVIEW.md` with a merge verdict and support PR-number-aware diffs and opt-in inline PR comments; `pre-push-review` writes `PRE_PUSH_REVIEW.md` from your local diff with a Pass/Warn/Fail scorecard and a push-readiness recommendation. `technical-seo-geo-audit` writes `SEO-GEO-AUDIT.md` — findings grouped **per page** with a separate **SEO score** and **GEO score** and a copy-pasteable code fix for each; its rendered-DOM and Core Web Vitals checks prefer the chrome-devtools MCP server and fall back to optional Playwright + PageSpeed Insights. `web-perf-audit` writes **two** documents — `PERFORMANCE_AUDIT.md` and `PERFORMANCE_PLAN.md` — from field data first (CrUX p75, with its p75-only and 28-day-window limits stated in the report rather than papered over), and its `budgets.mjs` / `compare.mjs` exit non-zero so they work as CI gates. Shared features across the review skills: Quick/Standard/Deep modes and automatic stack detection. `next-js-clean-code` writes `CLEAN_CODE_AUDIT.md` — findings by family (STATE, DATA, COMP, ARCH, I18N, A11Y, TEST, HYG) with rule slugs, a scorecard, per-feature conformance against a target folder layout, and an ordered refactor roadmap — and records which project rules overrode its defaults. `code-architecture-drawer` writes `ARCHITECTURE.md` in arc42 section order — C4 diagrams in Mermaid (each with a title, a legend and labelled relationships, checked by `validate-report.py`) plus a gap table and a standards scorecard — and can render it to one HTML page with live diagrams. Three skills are the exception — instead of a report, `delegate` hands a task to another model's CLI headlessly and summarizes the answer, always confirming the exact command before it spends the target's credits, while `comment-cleanup` and `rephrase-code-comments` **edit your comments in place** (the first fixes structure, the second fixes wording), so their deliverable is a reviewable `git diff` rather than a document. All three gate on explicit confirmation before they act.
+Most reviews produce **one** Markdown report with evidence, severity, confidence, rationale, recommendations, verification steps, and references. The PR reviewers write `PR_REVIEW.md` with a merge verdict and support PR-number-aware diffs and opt-in inline PR comments; `pre-push-review` writes `PRE_PUSH_REVIEW.md` from your local diff with a Pass/Warn/Fail scorecard and a push-readiness recommendation. `technical-seo-geo-audit` writes `SEO-GEO-AUDIT.md` — findings grouped **per page** with a separate **SEO score** and **GEO score** and a copy-pasteable code fix for each; its rendered-DOM and Core Web Vitals checks prefer the chrome-devtools MCP server and fall back to optional Playwright + PageSpeed Insights. `web-perf-audit` writes **two** documents — `PERFORMANCE_AUDIT.md` and `PERFORMANCE_PLAN.md` — from field data first (CrUX p75, with its p75-only and 28-day-window limits stated in the report rather than papered over), and its `budgets.mjs` / `compare.mjs` exit non-zero so they work as CI gates. Shared features across the review skills: Quick/Standard/Deep modes and automatic stack detection. `next-js-clean-code` writes `CLEAN_CODE_AUDIT.md` — findings by family (STATE, DATA, COMP, ARCH, I18N, A11Y, TEST, HYG) with rule slugs, a scorecard, per-feature conformance against a target folder layout, and an ordered refactor roadmap — and records which project rules overrode its defaults. `code-architecture-drawer` writes `ARCHITECTURE.md` in arc42 section order — C4 diagrams in Mermaid (each with a title, a legend and labelled relationships, checked by `validate-report.py`) plus a gap table and a standards scorecard — and can render it to one HTML page with live diagrams. The two atlas skills pair a Markdown audit with an interactive page that works offline from `file://` (no CDN, no web fonts, no network): `design-system-atlas` writes `./design-system-atlas/` with W3C DTCG `tokens.json`, `tokens.css`, `inventory.json`, `drift.json`, `drift-report.md` and `atlas.html`, and edits project files only in `restyle` mode, after you confirm; `logic-atlas` writes `./logic-atlas/` with the agent-written `logic-map.json` that `validate-map.mjs` must pass, `atlas.html`, `logic-audit.md` (findings linked to the exact steps that show them) and a Mermaid `overview.mmd`, and never edits the audited code. Three skills are the exception — instead of a report, `delegate` hands a task to another model's CLI headlessly and summarizes the answer, always confirming the exact command before it spends the target's credits, while `comment-cleanup` and `rephrase-code-comments` **edit your comments in place** (the first fixes structure, the second fixes wording), so their deliverable is a reviewable `git diff` rather than a document. All three gate on explicit confirmation before they act.
+
+### Screenshots
+
+Both atlases ship as one offline HTML file with a light and a dark theme.
+
+- `design-system-atlas`: [light](docs/screenshots/design-system-atlas-light.png) · [dark](docs/screenshots/design-system-atlas-dark.png)
+- `logic-atlas`: [light](docs/screenshots/logic-atlas-light.png) · [dark](docs/screenshots/logic-atlas-dark.png)
 
 ## Install (npm / npx)
 
@@ -102,6 +111,11 @@ After installing, invoke a skill by name.
 /rephrase-code-comments Our comments sound like AI and ramble. Make them plain and direct — only files changed since origin/main.
 /code-architecture-drawer Map this repo's architecture, draw it, and list the gaps. Deep mode, and export HTML.
 /next-js-clean-code Audit this Next.js app for clean code — state, data fetching, components. Deep mode.
+/design-system-atlas Extract our design system: tokens, drift and contrast failures, and build the atlas.
+/design-system-atlas Codify mode — write our tokens as a Tailwind preset and a tokens.css under design-system/.
+/design-system-atlas Restyle mode — re-theme the app to Designed to Scale. Show me the mapping and the files first.
+/logic-atlas Map the whole system end to end — every feature, its flows and the logic bugs. Standard depth.
+/logic-atlas Map web/, api/ and admin/ as one system (web=web, api=api, admin=admin) and audit checkout and payments.
 /delegate --to codex Refactor src/auth.ts and add tests. (edit mode; confirm first)
 ```
 
@@ -117,6 +131,11 @@ $comment-cleanup Sort the docblocks and drop the comments that restate the code,
 $rephrase-code-comments Rewrite the docstrings in src/ in plain English; keep PEP 257 imperative mood.
 $code-architecture-drawer Draw the C4 container and component diagrams for apps/api and check for dependency cycles.
 $next-js-clean-code Plan the refactor of src/features/checkout into small PRs that keep the app working.
+$design-system-atlas What does our UI actually use? Document the design system and audit the drift.
+$design-system-atlas Codify our tokens for the WordPress theme as a theme.json fragment.
+$design-system-atlas Restyle the Filament panel to Designed to Scale — confirm the mapping with me before editing.
+$logic-atlas Audit the logic of this Laravel app and draw the whole system. Deep depth.
+$logic-atlas Map shop-web/, shop-api/ and shop-mobile/ (all under this folder) as one system and show where the order rules disagree.
 $delegate --to opencode Explain what this module does. (read-only, the default)
 ```
 
@@ -154,6 +173,14 @@ ai-code-skills/
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
+├── shared/
+│   └── scale-ui/               # single source of the atlas visual kit (not published)
+│       ├── scale-ui.css iso-kit.js shell.html README.md
+│       └── designed-to-scale-style.md
+├── scripts/
+│   └── sync-scale-ui.mjs       # copies shared/scale-ui into both atlas skills (--check in npm test)
+├── docs/
+│   └── screenshots/            # atlas screenshots for this README (not published)
 └── skills/
     ├── nextjs-pr-review/
     │   ├── SKILL.md
@@ -213,6 +240,27 @@ ai-code-skills/
     │   ├── SKILL.md
     │   ├── references/{COMMENT_STANDARD,LANGUAGE_CONVENTIONS,ANTIPATTERNS}.md
     │   └── scripts/{scan-comments.py,detect-stack.sh}
+    ├── design-system-atlas/
+    │   ├── SKILL.md
+    │   ├── package.json                 # no deps; Node 18+, no network
+    │   ├── assets/{atlas-template.html,atlas-app.js} assets/scale-ui/   # kit copy, synced
+    │   ├── references/{stack-adapters,discovery-playbook,token-schema,designed-to-scale-style}.md
+    │   ├── examples/demo/               # small Next.js + Tailwind shop and its design-system-atlas/ output
+    │   └── scripts/
+    │       ├── scan-tokens.mjs find-drift.mjs build-atlas.mjs emit-tokens.mjs
+    │       ├── lib/{args,color,css,dom-shim,extract,json,stack,tailwind,units,walk}.mjs
+    │       └── fixtures/{filament,flutter,wp-theme}/ selftest.mjs
+    ├── logic-atlas/
+    │   ├── SKILL.md
+    │   ├── package.json                 # no deps; Node 18+, no network
+    │   ├── assets/{logic-map.schema.json,atlas-template.html,atlas-app.js} assets/scale-ui/   # kit copy, synced
+    │   ├── references/{stack-adapters,audit-playbook,logic-map-schema,entity-vocabulary,
+    │   │              designed-to-scale-style}.md
+    │   ├── examples/demo/               # two-repo shop (web/ Next.js, api/ Laravel) and its logic-atlas/ output
+    │   └── scripts/
+    │       ├── map-routes.mjs validate-map.mjs build-atlas.mjs
+    │       ├── lib/                     # schema, evidence, surface, stack, sdks, data, …
+    │       └── fixtures/ selftest.mjs
     └── delegate/
         ├── SKILL.md
         ├── references/TARGETS.md         # per-tool adapter matrix + gotchas
@@ -224,6 +272,8 @@ ai-code-skills/
 1. Create `skills/<your-skill>/SKILL.md` with YAML frontmatter (`name`, `description`, `license`).
 2. Add `references/`, `scripts/`, and `assets/` as needed (the diff/validate scripts are reusable).
 3. That's it — the CLI auto-discovers any directory under `skills/` containing a `SKILL.md`, so `list` and `install` pick it up with no code changes.
+
+`shared/scale-ui/` is the single source of the atlas visual kit. Never edit the copies under `skills/<skill>/assets/scale-ui/` or `skills/<skill>/references/designed-to-scale-style.md`; edit `shared/scale-ui/`, then run `node scripts/sync-scale-ui.mjs` (`npm test` fails while any copy is stale).
 
 ## Helper scripts (per skill)
 
@@ -258,6 +308,20 @@ skills/next-js-clean-code/scripts/detect-stack.sh                     # versions
 skills/next-js-clean-code/scripts/scan-patterns.py --root .           # clean-code candidates (leads, not findings)
 skills/next-js-clean-code/scripts/scan-patterns.py --scope src/features/checkout --json
 python3 skills/next-js-clean-code/scripts/validate-report.py CLEAN_CODE_AUDIT.md
+
+node skills/design-system-atlas/scripts/scan-tokens.mjs .                          # raw values + declared tokens -> design-system-atlas/scan.json
+node skills/design-system-atlas/scripts/find-drift.mjs design-system-atlas/scan.json   # DTCG tokens.json, tokens.css, drift.json, drift-report.md
+node skills/design-system-atlas/scripts/build-atlas.mjs . --rescan                 # atlas.html (runs scan + drift when needed)
+node skills/design-system-atlas/scripts/emit-tokens.mjs design-system-atlas/tokens.json --format tailwind --out design-system/tailwind-preset.cjs
+                                                     # --format css|tailwind|wp-theme-json|filament|flutter (codify)
+
+node skills/logic-atlas/scripts/map-routes.mjs .                                   # routes, jobs, webhooks, SDKs, tables -> logic-atlas/surface.json
+node skills/logic-atlas/scripts/map-routes.mjs --repo web=web --repo api=api       # several repos as one system
+node skills/logic-atlas/scripts/validate-map.mjs logic-atlas/logic-map.json --root . --strict   # exits 1 on any error or warning
+node skills/logic-atlas/scripts/build-atlas.mjs .                                  # atlas.html, logic-audit.md, overview.mmd
+
+node scripts/sync-scale-ui.mjs                       # copy shared/scale-ui into both atlas skills
+node scripts/sync-scale-ui.mjs --check               # exit 1 if any copy is missing or stale (runs in npm test)
 
 skills/delegate/scripts/detect-clis.sh               # which model CLIs are installed + how to call each
 skills/delegate/scripts/delegate.sh --to opencode --dry-run "hi"   # preview the resolved command

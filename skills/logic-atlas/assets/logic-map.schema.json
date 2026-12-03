@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ezzatmakar/ai-code-skills/skills/logic-atlas/assets/logic-map.schema.json",
+  "title": "logic-map.json",
+  "description": "The source of truth for a Logic Atlas: the system's entities and links, the chapters, features, flows and steps that walk through them, the state machines, and the audit findings. The validator in scripts/validate-map.mjs checks this schema first and then the cross-references that a schema cannot express. Only these keywords are used, because the validator implements exactly these: type, required, properties, additionalProperties, items, enum, const, pattern, minItems, minLength, minimum, maximum and $ref to #/$defs/*.",
+  "type": "object",
+  "required": ["version", "system", "entities", "links", "chapters", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "An optional pointer to this schema, for editors." },
+    "version": { "const": 1, "description": "The format version. Always 1." },
+    "system": { "$ref": "#/$defs/system" },
+    "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
+    "links": { "type": "array", "items": { "$ref": "#/$defs/link" } },
+    "chapters": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/chapter" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "stateMachines": { "type": "array", "items": { "$ref": "#/$defs/stateMachine" } }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "A lowercase slug. Entity and link ids share one namespace, so an entity and a link can never have the same id."
+    },
+    "text": { "type": "string", "minLength": 1 },
+    "evidence": {
+      "type": "string",
+      "pattern": "^(?:(?:route|migration|job|webhook|cron|event|config):\\S.*|(?:[a-z0-9][a-z0-9-]*:)?[^:\\s][^:]*:[1-9][0-9]*(?:-[1-9][0-9]*)?)$",
+      "description": "Where a claim comes from. Either a file and line (path/to/file.ext:42), a file and line range (path:42-58), or one of the prefixes route:, migration:, job:, webhook:, cron:, event:, config: followed by free text (route:POST /orders). A file path may start with a repo id prefix (api:app/Http/Controllers/OrderController.php:42); it then resolves against system.repos[id].path. Without a prefix, a path resolves against the entity's repo when there is one, and otherwise against each repo path in turn."
+    },
+    "evidenceList": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "system": {
+      "type": "object",
+      "required": ["name", "summary", "repos"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "summary": { "type": "string" },
+        "repos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/repo" } }
+      }
+    },
+    "repo": {
+      "type": "object",
+      "required": ["id", "path", "stack"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "path": { "type": "string", "minLength": 1, "description": "The repo folder, relative to the project root that validate-map --root points at." },
+        "stack": { "type": "string", "minLength": 1, "description": "A stack id such as nextjs, laravel, wordpress, flutter, nestjs, express or node." }
+      }
+    },
+    "entityKind": {
+      "enum": [
+        "client", "web", "browser", "mobile", "admin",
+        "service", "api", "server",
+        "gateway", "load-balancer", "router", "middleware",
+        "cache", "session", "kv",
+        "database", "store",
+        "queue", "job", "cron",
+        "external", "3rd-party", "dns", "push", "payment",
+        "actor"
+      ],
+      "description": "The node shape and color. Every key of IsoKit.KIND_MAP is accepted, including the web and browser aliases of client."
+    },
+    "gradient": {
+      "enum": ["orange", "green", "blue", "yellow", "purple", "slab", "store"],
+      "description": "An iso-kit gradient name (IsoKit.GRADIENTS) that overrides the kind's default color."
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "label", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/text" },
+        "sub": { "type": "string" },
+        "kind": { "$ref": "#/$defs/entityKind" },
+        "repo": { "$ref": "#/$defs/id" },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "inferred": { "type": "boolean", "description": "True when the entity is deduced rather than read from code. Inferred entities need no evidence and render with a dashed outline." },
+        "gx": { "type": "number", "description": "Grid x position; overrides auto-layout when given together with gy." },
+        "gy": { "type": "number", "description": "Grid y position; overrides auto-layout when given together with gx." },
+        "color": { "$ref": "#/$defs/gradient" }
+      }
+    },
+    "linkKind": { "enum": ["request", "response", "write", "lookup", "event", "push", "heartbeat", "handshake", "async"] },
+    "link": {
+      "type": "object",
+      "required": ["id", "from", "to", "label", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "from": { "$ref": "#/$defs/id" },
+        "to": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "description": "The caption drawn at the middle of the link; may be empty." },
+        "kind": { "$ref": "#/$defs/linkKind" },
+        "dashed": { "type": "boolean", "description": "Draw the link dashed (a cached read or an optional path). Links with kind async or inferred true are dashed without it." },
+        "inferred": { "type": "boolean", "description": "True when the link is deduced rather than read from code. Inferred links need no evidence." },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "chapterColor": {
+      "enum": ["sand", "green", "violet", "orange", "blue", "teal", "pink", "olive", "slate"],
+      "description": "A chapter palette name, in palette order (--ch-1 to --ch-9)."
+    },
+    "chapter": {
+      "type": "object",
+      "required": ["id", "title", "color", "features"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^\\d{2}$", "description": "A two-digit chapter number such as 03. The id whole-system is reserved, because the atlas adds that chapter itself." },
+        "title": { "$ref": "#/$defs/text" },
+        "color": { "$ref": "#/$defs/chapterColor" },
+        "features": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/feature" } }
+      }
+    },
+    "hudKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "feature": {
+      "type": "object",
+      "required": ["id", "title", "subtitle", "level", "minutes", "goals", "hud", "flows"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "subtitle": { "type": "string" },
+        "level": { "enum": ["Foundations", "Core", "Advanced", "Back-office", "Integration"] },
+        "minutes": { "type": "integer", "minimum": 1 },
+        "goals": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+        "hud": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "$ref": "#/$defs/hudKey" },
+              "label": { "$ref": "#/$defs/text" },
+              "icon": { "type": "string" }
+            }
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "description": "Rows for the stage's REQUIREMENTS card.",
+          "items": {
+            "type": "object",
+            "required": ["key", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "$ref": "#/$defs/text" },
+              "value": { "$ref": "#/$defs/text" },
+              "highlight": { "type": "boolean" }
+            }
+          }
+        },
+        "flows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/flow" } }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "required": ["id", "title", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } },
+        "recap": {
+          "type": "array",
+          "description": "The QUESTION | DECISION | BECAUSE table on a RECAP step.",
+          "items": {
+            "type": "object",
+            "required": ["question", "decision", "because"],
+            "additionalProperties": false,
+            "properties": {
+              "question": { "$ref": "#/$defs/text" },
+              "decision": { "$ref": "#/$defs/text" },
+              "because": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "packetType": { "enum": ["request", "response", "write", "lookup", "event", "push", "heartbeat", "handshake", "failed"] },
+    "step": {
+      "type": "object",
+      "required": ["n", "badge", "title", "body"],
+      "additionalProperties": false,
+      "description": "One state of a flow. Visibility is cumulative: the entities on stage at step n are the union of show over steps 1..n of the same flow.",
+      "properties": {
+        "n": { "type": "integer", "minimum": 1, "description": "The step number; steps run 1..N in order." },
+        "badge": { "enum": ["SETUP", "FLOW", "SOLUTION", "EDGE", "FINDING", "RECAP"] },
+        "title": { "$ref": "#/$defs/text" },
+        "body": { "type": "string", "description": "A markdown subset: paragraphs, **bold**, *italic*, `code` and - bullet lists." },
+        "show": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Entity ids revealed at this step. Optional; visibility is cumulative, so a step that reveals nothing new may leave it out." },
+        "active": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Link ids highlighted at this step." },
+        "packets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["link", "type"],
+            "additionalProperties": false,
+            "properties": {
+              "link": { "$ref": "#/$defs/id" },
+              "type": { "$ref": "#/$defs/packetType" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "hud": {
+          "type": "object",
+          "description": "HUD values by key; every key must be declared in the feature's hud.",
+          "additionalProperties": { "type": ["string", "number"] }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["op", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "op": { "enum": ["+", "~", "-"] },
+              "text": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "$ref": "#/$defs/text" },
+              "evidence": { "$ref": "#/$defs/evidence" }
+            }
+          }
+        },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/findingId" } },
+        "keyIdea": { "type": "string", "description": "The KEY IDEA callout text." },
+        "labels": {
+          "type": "array",
+          "description": "Floating pill labels next to nodes.",
+          "items": {
+            "type": "object",
+            "required": ["at", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "at": { "$ref": "#/$defs/id" },
+              "text": { "$ref": "#/$defs/text" },
+              "variant": { "enum": ["plain", "progress", "success"] },
+              "progress": { "type": "number", "minimum": 0, "maximum": 100 },
+              "icon": { "type": "string", "description": "A leading glyph, such as ✕ on a finding note." }
+            }
+          }
+        },
+        "covers": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "description": "Indexes into the feature's goals that this step teaches." },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "findingId": { "type": "string", "pattern": "^F-\\d{2,}$" },
+    "finding": {
+      "type": "object",
+      "required": ["id", "severity", "title", "category", "evidence", "impact", "fix"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/findingId" },
+        "severity": { "enum": ["critical", "high", "med", "low"] },
+        "title": { "$ref": "#/$defs/text" },
+        "category": {
+          "enum": [
+            "missing-server-validation", "rule-drift", "dead-path", "race-idempotency", "missing-transaction",
+            "n-plus-one", "authorization-gap", "silent-failure", "hard-coded-config", "missing-transition",
+            "timezone-currency", "other"
+          ]
+        },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
+        "impact": { "$ref": "#/$defs/text" },
+        "fix": { "$ref": "#/$defs/text" }
+      }
+    },
+    "stateMachine": {
+      "type": "object",
+      "required": ["id", "entity", "field", "states", "initial", "transitions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "entity": { "$ref": "#/$defs/id" },
+        "field": { "$ref": "#/$defs/text" },
+        "states": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+        "initial": { "$ref": "#/$defs/text" },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "trigger"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "$ref": "#/$defs/text" },
+              "to": { "$ref": "#/$defs/text" },
+              "trigger": { "$ref": "#/$defs/text" },
+              "evidence": { "$ref": "#/$defs/evidence" },
+              "inferred": { "type": "boolean", "description": "True when no code site was found for this transition." }
+            }
+          }
+        }
+      }
+    }
+  }
+}

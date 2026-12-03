@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scale-ui kitchen sink</title>
+  <!--
+    Development copy. It loads the two sibling files with relative paths, which
+    also works over file://. The atlas builders inline both files instead, so
+    the generated atlas.html is a single self-contained page.
+  -->
+  <link rel="stylesheet" href="./scale-ui.css">
+  <style>
+    /* Demo-only helpers; everything reusable lives in scale-ui.css. */
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .demo-grid .panel { display: flex; flex-direction: column; gap: 10px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+    .swatch { inline-size: 22px; block-size: 22px; border-radius: 6px; border: 1px solid var(--edge); }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+    </button>
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span><span>Scale <span class="brand-hl">Atlas</span></span></a>
+    <nav class="topnav" aria-label="Sections">
+      <a class="nav-pill is-active" href="#overview" aria-current="page">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>Learn
+      </a>
+      <a class="nav-pill" href="#overview">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.5" cy="12.5" r="1.5"/><circle cx="12.5" cy="3.5" r="1.5"/><path d="M5 12.5h4.5a2.5 2.5 0 0 0 0-5h-3a2.5 2.5 0 0 1 0-5H11"/></svg>Flows
+      </a>
+      <a class="nav-pill" href="#recipes">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>Recipes
+      </a>
+    </nav>
+    <span class="spacer"></span>
+    <label class="search hide-narrow">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      <span class="visually-hidden">Search</span>
+      <input id="search" type="search" placeholder="Search lessons">
+      <kbd class="kbd">⌘K</kbd>
+    </label>
+    <button class="btn-ghost btn-icon" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z"/></svg>
+    </button>
+    <button class="btn-ghost btn-icon" id="dir-toggle" type="button" aria-label="Switch to right-to-left layout" title="Switch direction">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11l-3-3M13.5 11h-11l3 3"/></svg>
+    </button>
+  </header>
+
+  <!-- Sidebar (off-canvas drawer below 900px) -->
+  <aside class="sidebar" id="sidebar" aria-label="Course">
+    <div class="sidebar-head">
+      <span class="sidebar-title">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4.5V12a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H8L6.5 3h-4a1 1 0 0 0-1 1.5z"/></svg>
+        Course
+      </span>
+      <span class="muted" id="lesson-total">40 lessons</span>
+    </div>
+    <nav class="sidebar-scroll" aria-label="Lessons"><ul class="tree" id="tree"></ul></nav>
+    <a class="progress-card" href="#overview">
+      <span class="row"><span class="eyebrow">Progress</span><span class="value" id="progress-value">1 / 40</span><span class="chev" aria-hidden="true">›</span></span>
+      <span class="progress-bar" aria-hidden="true"><span id="progress-bar" style="inline-size: 2.5%"></span></span>
+    </a>
+  </aside>
+  <div class="drawer-backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- Main sheet: crumb, header, stage, timeline -->
+  <main class="sheet" id="overview">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="#overview">Course</a><span class="sep" aria-hidden="true">/</span>
+      <a href="#overview">01. Foundations</a><span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">How a request travels</span>
+    </nav>
+
+    <header class="lesson-head">
+      <div class="lesson-title">
+        <h1>How a request travels</h1>
+        <p class="lesson-sub">A browser asks for a page. The gateway routes it, a service reads the cache, writes the order and hands slow work to a queue.</p>
+      </div>
+      <div class="lesson-tags">
+        <span class="tag tag-time"><span aria-hidden="true">⏱</span>6 min</span>
+        <span class="tag tag-level"><span aria-hidden="true">◆</span>Beginner</span>
+        <span class="tag tag-steps"><span aria-hidden="true">☰</span>9 steps</span>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="System diagram">
+      <div class="stage-top">
+        <div class="hud" aria-label="Live metrics">
+          <div class="metric is-ok" id="m-latency">
+            <span class="metric-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8v3.4l2.3 1.4"/></svg>p95 latency</span>
+            <span class="metric-value">155 ms</span>
+          </div>
+          <div class="metric is-ok" id="m-rps">
+            <span class="metric-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9.5 1.5 3.5 9H8l-1.5 5.5L12.5 7H8z"/></svg>Throughput</span>
+            <span class="metric-value">1,240 rps</span>
+          </div>
+          <div class="metric is-warn" id="m-errors">
+            <span class="metric-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 2 14.5 13.5h-13zM8 6.5v3M8 11.5h.01"/></svg>Error rate</span>
+            <span class="metric-value">2.4 %</span>
+          </div>
+          <div class="metric is-ok" id="m-cache">
+            <span class="metric-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3.8C3 2.8 5.2 2 8 2s5 .8 5 1.8-2.2 1.8-5 1.8-5-.8-5-1.8zM3 3.8v8.4C3 13.2 5.2 14 8 14s5-.8 5-1.8V3.8"/></svg>Cache hit</span>
+            <span class="metric-value">92 %</span>
+          </div>
+        </div>
+        <div class="stage-tools" role="group" aria-label="Diagram controls">
+          <button class="btn-ghost" id="replay" type="button">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v3h3"/></svg>Replay
+          </button>
+          <button class="btn-ghost" id="pause" type="button" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>Pause
+          </button>
+        </div>
+      </div>
+      <svg id="iso" role="group" aria-label="Isometric system map"></svg>
+      <div class="stage-legend" aria-label="Packet legend">
+        <span><span class="legend-dot" style="background: var(--pk-request)"></span>request</span>
+        <span><span class="legend-dot is-square" style="background: var(--pk-write)"></span>write</span>
+        <span><span class="legend-dot" style="background: var(--pk-lookup)"></span>lookup</span>
+        <span><span class="legend-dot" style="background: var(--pk-response)"></span>response · event · push</span>
+        <span><span class="legend-dot" style="background: var(--pk-heartbeat)"></span>heartbeat</span>
+        <span><span class="legend-dot" style="background: var(--pk-failed)"></span>failed ✕</span>
+        <span><span class="legend-dot" style="background: transparent; border: 2px solid var(--pk-handshake)"></span>handshake</span>
+      </div>
+    </section>
+
+    <div class="demo-toolbar" role="group" aria-label="Demo controls">
+      <span class="eyebrow">Demo</span>
+      <button class="btn-pop" id="play" type="button">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>Play packets
+      </button>
+      <button class="btn-ghost" id="highlight" type="button" aria-pressed="false">Highlight path</button>
+      <button class="btn-ghost" id="entrance" type="button">Replay entrance</button>
+      <button class="btn-ghost" id="toast-btn" type="button">Show toast</button>
+    </div>
+
+    <section class="timeline-card" aria-labelledby="tl-title">
+      <div class="timeline-head">
+        <span class="eyebrow" id="tl-title">In this flow</span>
+        <span class="muted" id="tl-count">Step 3 of 9</span>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </main>
+
+  <!-- Guide panel -->
+  <aside class="guide" aria-label="Guide">
+    <section class="guide-card" aria-live="polite">
+      <div class="step-head">
+        <span class="eyebrow" id="step-count">Step 3 / 9</span>
+        <span class="badge badge-flow" id="step-badge">Flow</span>
+      </div>
+      <h2 class="step-title" id="step-title">The gateway fans out</h2>
+      <p id="step-body">One request becomes three calls: a cache lookup, a database write and an event on the queue.</p>
+      <div class="step-section">
+        <span class="eyebrow">What changed</span>
+        <ul class="changes">
+          <li><span class="chg-add" aria-label="added">+</span>Queue between the API and payments</li>
+          <li><span class="chg-mod" aria-label="modified">~</span>Gateway now retries once</li>
+          <li><span class="chg-del" aria-label="removed">−</span>Synchronous payment call</li>
+        </ul>
+      </div>
+      <div class="callout callout-violet">
+        <span class="callout-icon" aria-hidden="true">✦</span>
+        <div><div class="callout-label">Key idea</div><p>Dashed links are async, inferred, or cached.</p></div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-ghost" id="prev" type="button"><span class="flip-rtl" aria-hidden="true">←</span>Back</button>
+        <button class="btn-pop is-wide" id="next" type="button"><span id="next-label">Next: Cache</span><span class="flip-rtl" aria-hidden="true">→</span></button>
+      </div>
+      <div class="key-hints" aria-label="Keyboard shortcuts">
+        <kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> step · <kbd class="kbd">R</kbd> replay · <kbd class="kbd">Space</kbd> pause
+      </div>
+    </section>
+    <section class="learn-card">
+      <span class="eyebrow">You'll learn</span>
+      <ul class="checklist">
+        <li><label><input type="checkbox" checked><span class="check-box" aria-hidden="true"></span><span class="check-text">Why the gateway sits in front</span></label></li>
+        <li><label><input type="checkbox" checked><span class="check-box" aria-hidden="true"></span><span class="check-text">How a cache hit saves a query</span></label></li>
+        <li><label><input type="checkbox"><span class="check-box" aria-hidden="true"></span><span class="check-text">When to hand work to a queue</span></label></li>
+        <li><label><input type="checkbox"><span class="check-box" aria-hidden="true"></span><span class="check-text">What a failed call looks like</span></label></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<!-- Recipe gallery: every remaining recipe, below the app shell -->
+<section class="page-section" id="recipes" aria-labelledby="recipes-title">
+  <span class="eyebrow" id="recipes-title">Recipe gallery</span>
+  <div class="demo-grid">
+    <div class="panel">
+      <span class="eyebrow">Buttons</span>
+      <div class="cluster">
+        <button class="btn-pop" type="button">Primary</button>
+        <button class="btn-pop is-wide" type="button">Wide pop</button>
+        <button class="btn-pop is-pressed" type="button">Pressed</button>
+      </div>
+      <div class="cluster">
+        <button class="btn-ghost" type="button">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Ghost
+        </button>
+        <button class="btn-ghost btn-icon" type="button" aria-label="Add">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+        </button>
+        <span class="muted">Key caps <kbd class="kbd">⌘K</kbd> <kbd class="kbd">Esc</kbd></span>
+      </div>
+      <div class="cluster" role="group" aria-label="Nav pills">
+        <button class="nav-pill is-active" type="button" aria-pressed="true">Active pill</button>
+        <button class="nav-pill" type="button" aria-pressed="false">Pill</button>
+        <button class="nav-pill" type="button" aria-pressed="false">Pill</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <span class="eyebrow">Tags and badges</span>
+      <div class="cluster">
+        <span class="tag tag-time"><span aria-hidden="true">⏱</span>6 min</span>
+        <span class="tag tag-level"><span aria-hidden="true">◆</span>Beginner</span>
+        <span class="tag tag-steps"><span aria-hidden="true">☰</span>9 steps</span>
+        <span class="tag"><span aria-hidden="true">#</span>plain</span>
+      </div>
+      <div class="cluster">
+        <span class="badge badge-setup">Setup</span>
+        <span class="badge badge-flow">Flow</span>
+        <span class="badge badge-solution">Solution</span>
+        <span class="badge badge-edge">Edge case</span>
+        <span class="badge badge-finding">Finding</span>
+        <span class="badge badge-recap">Recap</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <span class="eyebrow">Callouts</span>
+      <div class="callout">
+        <span class="callout-icon" aria-hidden="true">💡</span>
+        <div><div class="callout-label">Key idea</div><p>Cache reads first; the database only sees misses.</p></div>
+      </div>
+      <div class="callout callout-violet">
+        <span class="callout-icon" aria-hidden="true">→</span>
+        <div><div class="callout-label">Coming up</div><p>What happens when the payment provider times out.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <span class="eyebrow">Palettes</span>
+      <div class="swatches" aria-label="Chapter palette">
+        <span class="swatch" style="background: var(--ch-1)"></span><span class="swatch" style="background: var(--ch-2)"></span>
+        <span class="swatch" style="background: var(--ch-3)"></span><span class="swatch" style="background: var(--ch-4)"></span>
+        <span class="swatch" style="background: var(--ch-5)"></span><span class="swatch" style="background: var(--ch-6)"></span>
+        <span class="swatch" style="background: var(--ch-7)"></span><span class="swatch" style="background: var(--ch-8)"></span>
+        <span class="swatch" style="background: var(--ch-9)"></span>
+      </div>
+      <div class="swatches" aria-label="Accent tokens">
+        <span class="swatch" style="background: var(--green)"></span><span class="swatch" style="background: var(--green-2)"></span>
+        <span class="swatch" style="background: var(--green-3)"></span><span class="swatch" style="background: var(--violet)"></span>
+        <span class="swatch" style="background: var(--orange)"></span><span class="swatch" style="background: var(--mint)"></span>
+        <span class="swatch" style="background: var(--rust)"></span><span class="swatch" style="background: var(--rust-2)"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="recap-title">
+    <span class="eyebrow" id="recap-title">Recap</span>
+    <table class="recap-table">
+      <thead><tr><th scope="col">Part</th><th scope="col">Job</th><th scope="col">Fails how</th><th scope="col">Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Gateway</td><td>Routes and rate-limits</td><td>Overload</td><td>Autoscale, shed load</td></tr>
+        <tr><td>Cache</td><td>Serves hot reads</td><td>Stale data</td><td>Short TTL, invalidate on write</td></tr>
+        <tr><td>Queue</td><td>Absorbs slow work</td><td>Backlog grows</td><td>More workers, dead-letter queue</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span><span id="toast-text">Saved</span></div>
+
+<script src="./iso-kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var app = document.getElementById('app');
+  var $ = function (id) { return document.getElementById(id); };
+  var stage;
+
+  /* ---- theme and direction toggles ---- */
+  function effectiveTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function syncLabels() {
+    $('theme-toggle').setAttribute('aria-label', effectiveTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    $('dir-toggle').setAttribute('aria-label', root.getAttribute('dir') === 'rtl' ? 'Switch to left-to-right layout' : 'Switch to right-to-left layout');
+  }
+  $('theme-toggle').addEventListener('click', function () {
+    root.setAttribute('data-theme', effectiveTheme() === 'dark' ? 'light' : 'dark');
+    syncLabels();
+  });
+  $('dir-toggle').addEventListener('click', function () {
+    root.setAttribute('dir', root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl');
+    syncLabels();
+    if (stage) stage.fit(36); // moves the requirements card to the new start corner
+  });
+  syncLabels();
+
+  /* ---- drawer ---- */
+  function setDrawer(open) {
+    app.classList.toggle('drawer-open', open);
+    $('hamburger').setAttribute('aria-expanded', String(open));
+    if (open) { var first = document.querySelector('#tree .folder-row'); if (first) first.focus(); }
+  }
+  $('hamburger').addEventListener('click', function () { setDrawer(!app.classList.contains('drawer-open')); });
+  $('backdrop').addEventListener('click', function () { setDrawer(false); });
+
+  /* ---- toast ---- */
+  var toastTimer;
+  function toast(message) {
+    var el = $('toast');
+    $('toast-text').textContent = message;
+    el.hidden = false;
+    el.classList.remove('is-visible');
+    void el.offsetWidth;
+    el.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
+  }
+  $('toast-btn').addEventListener('click', function () { toast('Progress saved · step 3 of 9'); });
+
+  /* ---- sidebar tree ---- */
+  var chapters = [
+    ['Foundations', ['What is a request', 'Clients and servers', 'How a request travels', 'Latency budget']],
+    ['Gateways', ['Routing', 'Rate limits', 'Auth at the edge']],
+    ['Services', ['Stateless APIs', 'Fan-out', 'Timeouts']],
+    ['Caching', ['Read-through', 'Invalidation']],
+    ['Storage', ['Writes and indexes', 'Replication']],
+    ['Queues', ['Async work', 'Retries', 'Dead letters']],
+    ['Externals', ['Payments', 'Push notifications']],
+    ['Failure', ['Partial outages', 'Backpressure']],
+    ['Recap', ['Putting it together']]
+  ];
+  var CHEV = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 6.5 5 3.5 8"/></svg>';
+  var PAGE = '<svg class="tree-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.5L12.5 5v9.2H4zM9.5 1.8V5h3"/></svg>';
+  var total = 0, done = 0;
+  chapters.forEach(function (ch, ci) {
+    var finished = ci === 0 ? 2 : 0;
+    total += ch[1].length; done += finished;
+    var li = document.createElement('li');
+    li.className = 'folder' + (ci > 1 ? ' is-collapsed' : '');
+    var row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'folder-row';
+    row.setAttribute('aria-expanded', String(ci <= 1));
+    row.innerHTML = '<span class="folder-chev" aria-hidden="true">' + CHEV + '</span><span class="folder-icon" aria-hidden="true"></span><span class="folder-name"></span><span class="folder-count"></span>';
+    row.querySelector('.folder-name').textContent = (ci < 9 ? '0' : '') + (ci + 1) + '. ' + ch[0];
+    row.querySelector('.folder-count').textContent = finished + '/' + ch[1].length;
+    row.addEventListener('click', function () {
+      var collapsed = li.classList.toggle('is-collapsed');
+      row.setAttribute('aria-expanded', String(!collapsed));
+    });
+    var ul = document.createElement('ul');
+    ul.className = 'tree-children';
+    ch[1].forEach(function (name, i) {
+      var item = document.createElement('li');
+      var a = document.createElement('a');
+      var active = ci === 0 && i === 2;
+      a.className = 'tree-item' + (active ? ' is-active' : '');
+      if (active) a.setAttribute('aria-current', 'page');
+      a.href = '#overview';
+      a.innerHTML = PAGE + '<span></span>';
+      a.lastChild.textContent = name;
+      item.appendChild(a);
+      ul.appendChild(item);
+    });
+    li.appendChild(row);
+    li.appendChild(ul);
+    $('tree').appendChild(li);
+  });
+  $('lesson-total').textContent = total + ' lessons';
+  $('progress-value').textContent = done + ' / ' + total;
+  $('progress-bar').style.inlineSize = Math.round((done / total) * 100) + '%';
+
+  /* ---- steps: timeline and guide card ---- */
+  var steps = [
+    { name: 'Setup', badge: 'setup', title: 'Meet the system', body: 'A shopper, three clients and a handful of services.' },
+    { name: 'Request', badge: 'flow', title: 'A request leaves the browser', body: 'The web app sends GET / to the gateway.' },
+    { name: 'Fan-out', badge: 'flow', title: 'The gateway fans out', body: 'One request becomes three calls: a cache lookup, a database write and an event on the queue.' },
+    { name: 'Cache', badge: 'solution', title: 'Cache', body: 'Hot reads come from memory, so the database only sees misses.' },
+    { name: 'Write', badge: 'flow', title: 'Write the order', body: 'The API writes the order row and commits.' },
+    { name: 'Queue', badge: 'solution', title: 'Hand off slow work', body: 'Payment runs later, through the queue.' },
+    { name: 'Payment', badge: 'edge', title: 'The provider is slow', body: 'Retries with backoff keep the queue moving.' },
+    { name: 'Failure', badge: 'finding', title: 'A mobile call fails', body: 'The failed packet stops halfway and turns red.' },
+    { name: 'Recap', badge: 'recap', title: 'Recap', body: 'Gateway, cache, database and queue, each with one job.' }
+  ];
+  var current = 2;
+  function render() {
+    var ol = $('timeline'), s = steps[current], next = steps[current + 1];
+    ol.innerHTML = '';
+    steps.forEach(function (step, i) {
+      var li = document.createElement('li');
+      li.className = i < current ? 'is-passed' : i === current ? 'is-current' : '';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tl-dot';
+      b.textContent = i + 1;
+      b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + step.name);
+      if (i === current) b.setAttribute('aria-current', 'step');
+      b.addEventListener('click', function () { current = i; render(); });
+      var label = document.createElement('span');
+      label.className = 'tl-label';
+      label.textContent = step.name;
+      li.appendChild(b);
+      li.appendChild(label);
+      ol.appendChild(li);
+    });
+    $('tl-count').textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+    $('step-count').textContent = 'Step ' + (current + 1) + ' / ' + steps.length;
+    $('step-badge').className = 'badge badge-' + s.badge;
+    $('step-badge').textContent = s.badge;
+    $('step-title').textContent = s.title;
+    $('step-body').textContent = s.body;
+    $('next-label').textContent = next ? 'Next: ' + next.title : 'Finish';
+    $('prev').disabled = current === 0;
+  }
+  function go(delta) { current = Math.max(0, Math.min(steps.length - 1, current + delta)); render(); }
+  $('next').addEventListener('click', function () { go(1); });
+  $('prev').addEventListener('click', function () { go(-1); });
+  render();
+
+  /* ---- HUD flash ---- */
+  function setMetric(id, value) {
+    var box = $(id);
+    box.querySelector('.metric-value').textContent = value;
+    box.classList.remove('flash');
+    void box.offsetWidth;
+    box.classList.add('flash');
+  }
+
+  /* ---- iso stage ---- */
+  stage = IsoKit.create($('iso'), { unit: 28 });
+  var entities = [
+    { id: 'actor', kind: 'actor', label: 'Shopper', sub: 'you' },
+    { id: 'web', kind: 'client', label: 'Web app', sub: 'browser' },
+    { id: 'mobile', kind: 'mobile', label: 'Mobile', sub: 'iOS' },
+    { id: 'admin', kind: 'admin', label: 'Admin', sub: 'back office' },
+    { id: 'gateway', kind: 'gateway', label: 'Gateway', sub: 'orange' },
+    { id: 'api', kind: 'api', label: 'Orders API', sub: 'blue' },
+    { id: 'auth', kind: 'service', color: 'purple', label: 'Auth', sub: 'purple' },
+    { id: 'search', kind: 'service', color: 'slab', label: 'Search', sub: 'inferred', inferred: true },
+    { id: 'cache', kind: 'cache', label: 'Cache', sub: 'green' },
+    { id: 'db', kind: 'database', label: 'Orders DB', sub: 'postgres' },
+    { id: 'queue', kind: 'queue', label: 'Queue', sub: 'store' },
+    { id: 'payment', kind: 'payment', label: 'Payments', sub: 'yellow' }
+  ];
+  var links = [
+    { id: 'act-adm', from: 'actor', to: 'admin', dashed: true, label: 'uses' },
+    { id: 'web-gw', from: 'web', to: 'gateway' },
+    { id: 'mob-gw', from: 'mobile', to: 'gateway' },
+    { id: 'adm-gw', from: 'admin', to: 'gateway' },
+    { id: 'gw-api', from: 'gateway', to: 'api' },
+    { id: 'gw-auth', from: 'gateway', to: 'auth' },
+    { id: 'gw-search', from: 'gateway', to: 'search', dashed: true },
+    { id: 'api-cache', from: 'api', to: 'cache' },
+    { id: 'api-db', from: 'api', to: 'db' },
+    { id: 'api-queue', from: 'api', to: 'queue', dashed: true, label: 'async' },
+    { id: 'q-pay', from: 'queue', to: 'payment' }
+  ];
+  var layout = IsoKit.autoLayout(entities, links);
+
+  function draw() {
+    stage.clear();
+    entities.forEach(function (e) { stage.node(Object.assign({}, e, layout[e.id])); });
+    links.forEach(function (l) { stage.link(l); });
+    stage.label({ at: 'gateway', text: 'page ready · 155 ms', variant: 'success' });
+    stage.label({ at: 'api', text: 'syncing', variant: 'progress', progress: 30 });
+    stage.label({ at: 'payment', text: '3 webhooks pending', icon: '🔔' });
+    stage.requirements({ rows: [['Users', '2M / day'], ['Peak', '1.2k req/s', true], ['p95', '< 200 ms'], ['Uptime', '99.95 %']] });
+    stage.fit(36);
+    stage.show(null);
+    $('highlight').setAttribute('aria-pressed', 'false');
+  }
+  draw();
+
+  var playing = false;
+  function play() {
+    if (playing) return;
+    playing = true;
+    draw();
+    var wave = function (list) {
+      return Promise.all(list.map(function (p) { return stage.packet(p[0], { type: p[1], label: p[2] }); }));
+    };
+    wave([['web-gw', 'request', 'GET /'], ['mob-gw', 'failed'], ['adm-gw', 'heartbeat']])
+      .then(function () { setMetric('m-errors', '2.6 %'); return wave([['gw-auth', 'handshake'], ['gw-api', 'response', '200'], ['act-adm', 'event']]); })
+      .then(function () { return wave([['api-cache', 'lookup'], ['api-db', 'write'], ['api-queue', 'event']]); })
+      .then(function () { setMetric('m-cache', '93 %'); setMetric('m-rps', '1,312 rps'); return wave([['q-pay', 'push']]); })
+      .then(function () { playing = false; setMetric('m-latency', '148 ms'); toast('Sent one packet of every type'); });
+  }
+  $('play').addEventListener('click', play);
+  $('replay').addEventListener('click', play);
+
+  function togglePause() {
+    var paused = !stage.isPaused();
+    if (paused) stage.pause(); else stage.resume();
+    $('pause').setAttribute('aria-pressed', String(paused));
+  }
+  $('pause').addEventListener('click', togglePause);
+
+  $('highlight').addEventListener('click', function () {
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', String(on));
+    stage.setActive(on ? ['web', 'gateway', 'api', 'db', 'cache'] : []);
+  });
+
+  $('entrance').addEventListener('click', function () {
+    stage.show(['actor']);
+    setTimeout(function () { stage.show(['actor', 'web', 'mobile', 'admin', 'gateway']); }, 260);
+    setTimeout(function () { stage.show(null); }, 520);
+  });
+
+  /* ---- keyboard: ⌘K search, Esc, ← → step, R replay, Space pause ---- */
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (window.matchMedia('(max-width: 900px)').matches) setDrawer(true); else $('search').focus();
+    } else if (e.key === 'Escape') {
+      setDrawer(false);
+    } else if (typing || e.metaKey || e.ctrlKey || e.altKey) {
+      return;
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      var forward = (e.key === 'ArrowRight') !== (root.getAttribute('dir') === 'rtl');
+      go(forward ? 1 : -1);
+    } else if (e.key === 'r' || e.key === 'R') {
+      play();
+    } else if (e.key === ' ' && !/^(BUTTON|A)$/.test(tag)) {
+      e.preventDefault();
+      togglePause();
+    }
+  });
+})();
+</script>
+</body>
+</html>
