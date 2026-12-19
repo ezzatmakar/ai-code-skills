@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="t d">
+  <title id="t">ai-code-skills</title>
+  <desc id="d">Agent Skills for Claude Code, Codex and OpenCode that review, audit and clean up code. A pre-push review scorecard fills in: Security pass, Performance warn, Clean Code pass, push-ready yes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#140B2E"/><stop offset="0.55" stop-color="#0F1530"/><stop offset="1" stop-color="#0A1A3A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.5" r="0.45">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.35"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="340" rx="20"/></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .cursor { animation: blink 1.1s steps(1) infinite; }
+      .fade { animation: fade 0.9s ease-out both; }
+      .f2 { animation-delay: 0.25s; } .f3 { animation-delay: 0.5s; } .f4 { animation-delay: 0.75s; }
+      .pop { transform-box: fill-box; transform-origin: center; animation: pop 0.5s cubic-bezier(.3,1.6,.6,1) both; }
+      .p1 { animation-delay: 0.9s; } .p2 { animation-delay: 1.3s; } .p3 { animation-delay: 1.7s; } .p4 { animation-delay: 2.2s; }
+      .scan { animation: scan 2.4s ease-in-out 0.6s 1 both; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+      @keyframes scan { 0% { transform: translateY(0); opacity: 0.6; } 90% { opacity: 0.6; } 100% { transform: translateY(180px); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .scan { animation: none; display: none; }
+        .fade, .pop { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#grid)"/>
+    <rect width="1200" height="340" fill="url(#glow)"/>
+
+    <!-- scorecard -->
+    <rect x="800" y="50" width="340" height="240" rx="16" fill="#0F1530" stroke="url(#accent)" stroke-width="2"/>
+    <text class="mono" x="828" y="88" font-size="15" fill="#94A3B8">PRE_PUSH_REVIEW.md</text>
+    <rect class="scan" x="802" y="104" width="336" height="2" fill="#60A5FA"/>
+    <g class="mono" font-size="17">
+      <text x="828" y="136" fill="#E2E8F0">Security</text>
+      <text x="828" y="182" fill="#E2E8F0">Performance</text>
+      <text x="828" y="228" fill="#E2E8F0">Clean Code</text>
+      <text x="828" y="274" fill="#E2E8F0">Push-ready</text>
+    </g>
+    <g class="mono" font-size="14" font-weight="700" text-anchor="middle">
+      <g class="pop p1"><rect x="1030" y="116" width="82" height="28" rx="7" fill="#4ADE80" fill-opacity="0.15" stroke="#4ADE80"/><text x="1071" y="135" fill="#4ADE80">PASS</text></g>
+      <g class="pop p2"><rect x="1030" y="162" width="82" height="28" rx="7" fill="#FBBF24" fill-opacity="0.15" stroke="#FBBF24"/><text x="1071" y="181" fill="#FBBF24">WARN</text></g>
+      <g class="pop p3"><rect x="1030" y="208" width="82" height="28" rx="7" fill="#4ADE80" fill-opacity="0.15" stroke="#4ADE80"/><text x="1071" y="227" fill="#4ADE80">PASS</text></g>
+      <g class="pop p4"><rect x="1030" y="254" width="82" height="28" rx="7" fill="#60A5FA" fill-opacity="0.15" stroke="#60A5FA"/><text x="1071" y="273" fill="#60A5FA">YES</text></g>
+    </g>
+
+    <!-- text -->
+    <text class="mono fade" x="64" y="96" font-size="18" fill="#4ADE80">~ $ npx ai-code-skills install<tspan class="cursor"> ▍</tspan></text>
+    <text class="sans fade f2" x="61" y="170" font-size="64" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">ai-code-skills</text>
+    <text class="sans fade f3" x="64" y="214" font-size="24" font-weight="600" fill="url(#accent)">Review, audit &amp; clean up your code with AI agents</text>
+    <text class="mono fade f4" x="64" y="262" font-size="14" fill="#94A3B8">Claude Code · Codex · OpenCode · <tspan fill="#CBD5E1">12 skills · install only what you need</tspan></text>
+  </g>
+</svg>

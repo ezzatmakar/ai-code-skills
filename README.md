@@ -1,8 +1,30 @@
+<p align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/ezzatmakar/ai-code-skills/main/docs/banner.svg" alt="ai-code-skills — review, audit and clean up your code with AI agents" />
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/ai-code-skills"><img src="https://img.shields.io/npm/v/ai-code-skills?style=flat-square&color=7C3AED" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/ai-code-skills"><img src="https://img.shields.io/npm/dm/ai-code-skills?style=flat-square&color=2563EB" alt="npm downloads per month" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4ADE80?style=flat-square" alt="MIT license" /></a>
+  <a href="https://github.com/ezzatmakar/ai-code-skills/stargazers"><img src="https://img.shields.io/github/stars/ezzatmakar/ai-code-skills?style=flat-square&color=FBBF24" alt="GitHub stars" /></a>
+</p>
+
 # ai-code-skills
 
-A growing collection of **Agent Skills** for **Claude Code**, **Codex**, and **OpenCode**. Review code for **security, performance, and clean code** — pull requests *or* your local changes before you push — **clean up your code comments** to one short, sorted standard, **reword them** into concise, plain, human English, **draw your codebase's architecture** as C4 diagrams with its gaps against published standards, **audit a Next.js codebase's clean-code architecture** (state ownership, server state, component split, feature boundaries) with an ordered refactor roadmap, audit a site's **technical SEO + GEO** (Generative Engine Optimization) for search and AI-assistant visibility, audit **web performance and RUM** against real-user field data (Core Web Vitals p75 from CrUX/PageSpeed Insights), **extract a project's existing design system** into W3C DTCG tokens with a drift audit and an interactive Design System Atlas, **map and audit a project's business and system logic** as a Logic Atlas of steppable isometric flow diagrams, and **delegate a task to another model's CLI** (Codex, OpenCode, Claude Code, Cursor, Gemini, Aider). Most review and audit skills write their results to one evidence-based Markdown report with a clear verdict; the two atlas skills instead write an output folder that holds an offline, self-contained HTML atlas and a Markdown audit.
+**Agent Skills for Claude Code, Codex and OpenCode that review, audit and clean up your code.** Each skill is self-contained: install only the ones you need. Most write one evidence-based Markdown report with a clear verdict.
 
-Each skill is self-contained. You pick which ones to install.
+```bash
+npx ai-code-skills list                      # see what's available
+npx ai-code-skills install pre-push-review   # install one skill
+```
+
+| | Skills |
+|---|---|
+| **Review** pull requests or local changes | `nextjs-pr-review` · `laravel-pr-review` · `pre-push-review` |
+| **Audit** a site or codebase | `technical-seo-geo-audit` · `web-perf-audit` · `next-js-clean-code` · `code-architecture-drawer` |
+| **Map** a project as an interactive atlas | `design-system-atlas` · `logic-atlas` |
+| **Clean up** code comments | `comment-cleanup` · `rephrase-code-comments` |
+| **Delegate** a task to another model's CLI | `delegate` |
 
 ## Skills in this repo
 
